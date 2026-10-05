@@ -261,6 +261,99 @@ textarea.inp{height:auto;min-height:84px;padding:10px 12px;resize:vertical;line-
   .painel{animation:none}
   .toast,.inp,.par{transition:none}
 }
+
+/* ======================= VERSÃO 2 ======================= */
+/* Meses fechados/abertos */
+.mes{margin-bottom:8px}
+.mes.aberto{margin-bottom:22px}
+button.mes-cab{width:100%;text-align:left;cursor:pointer;padding:12px 2px;margin-bottom:0;align-items:center}
+.mes.aberto button.mes-cab{margin-bottom:12px}
+.mes-soma{align-items:center}
+.mes-chev{width:20px;height:20px;color:var(--txt2);transition:transform .2s}
+.mes.aberto .mes-chev{transform:rotate(180deg)}
+.mes-status,.sincronizando{font-size:14px;color:var(--txt3);margin:0 2px 10px}
+.mes-erro{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;color:var(--erro);background:rgba(227,106,92,.08);border:1px solid rgba(227,106,92,.3);border-radius:8px;padding:6px 6px 6px 12px;margin-bottom:12px}
+/* Toque longo no cartão */
+.paga{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:background-color .15s}
+.paga.segurando{background:var(--sup2);transition:background-color .6s linear}
+.paga-retro{box-shadow:inset 0 0 0 1px rgba(227,106,92,.35)}
+.chip-retro{background:rgba(227,106,92,.16);color:#F29286}
+.det-retro{color:#F29286}
+.btn-editar{margin-top:6px;padding-left:0;color:var(--lar2)}
+/* Quantidade de backdrop */
+.qtd-box{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;background:var(--sup);border:1px solid var(--linha);border-radius:8px;padding:6px 6px 6px 14px}
+.qtd-rot{font-size:14px;font-weight:600;color:var(--txt2)}
+.stepper{display:flex;align-items:center;gap:4px}
+.stepper button{width:44px;height:44px;border-radius:8px;border:1px solid var(--linha2);font-size:22px;font-weight:600;color:var(--txt);display:grid;place-items:center;line-height:1}
+.stepper button:active{background:var(--sup2)}
+.stepper button:disabled{opacity:.35;cursor:default}
+.stepper output{min-width:36px;text-align:center;font:700 24px/1 var(--fonte-c);font-variant-numeric:tabular-nums}
+/* Avisos do formulário */
+.aviso-retro{background:rgba(232,170,44,.11);border:1px solid rgba(232,170,44,.45);color:#F0C36A;border-radius:var(--r);padding:10px 12px;font-size:14px}
+.aviso-retro b{color:#FFD98C}
+.edit-info{background:var(--sup);border:1px solid var(--linha2);border-radius:8px;padding:8px 12px;font-size:14px;color:var(--txt2)}
+.edit-info b{color:var(--txt);font-weight:600}
+/* Barra com a guia Agenda */
+.barra-in.com-agenda{grid-template-columns:1fr 1fr auto 1fr;gap:4px}
+.barra-in.com-agenda .btn-nova{padding:0 18px}
+@media (max-width:360px){.barra-in.com-agenda .btn-nova span{display:none}.barra-in.com-agenda .btn-nova{padding:0 16px}}
+
+/* ======================= AGENDA (ADM) ======================= */
+.ag-cab{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
+.ag-cab-esq{display:flex;align-items:center;gap:4px;min-width:0}
+.ag-cab h2{font:600 24px/1.15 var(--fonte-c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ag-cab-dir{display:flex;align-items:center;gap:2px;flex-shrink:0}
+.ag-hoje{height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--linha2);font-weight:600;font-size:14px;margin-right:2px}
+.ag-seta{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--txt2);flex-shrink:0}
+.ag-seta:active,.ag-hoje:active{background:var(--sup)}
+.ag-seta svg{width:20px;height:20px}
+.ag-voltar{display:flex;align-items:center;gap:2px;height:36px;padding:0 8px 0 2px;border-radius:8px;color:var(--lar2);font-weight:600;font-size:15px;flex-shrink:0}
+.ag-voltar svg{width:20px;height:20px}
+.ag-sub{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.ag-resumo{font-size:14px;color:var(--txt2)}
+.ag-sub .ag-seta{width:34px;height:34px}
+.ag-sub .ag-seta svg{width:18px;height:18px}
+.ag-mes{border:1px solid var(--linha);border-radius:var(--r);overflow:hidden;background:var(--bg2);transition:opacity .2s}
+.ag-mes.ag-carregando{opacity:.55}
+.ag-sem{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-bottom:1px solid var(--linha)}
+.ag-sem span{font-size:11px;font-weight:600;color:var(--txt3);text-align:center;padding:7px 0;letter-spacing:.05em}
+.ag-grade{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.ag-dia{min-height:86px;border-right:1px solid var(--linha);border-bottom:1px solid var(--linha);padding:3px 2px 4px;display:flex;flex-direction:column;align-items:stretch;gap:2px;text-align:left;min-width:0;overflow:hidden}
+.ag-dia:nth-child(7n){border-right:0}
+.ag-dia:active{background:var(--sup)}
+.ag-dia.fora{background:rgba(0,0,0,.16)}
+.ag-dia.fora .ag-num{color:var(--txt3);opacity:.7}
+.ag-num{align-self:center;font-size:12px;font-weight:600;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:var(--txt2);margin-bottom:1px;font-variant-numeric:tabular-nums;flex-shrink:0}
+.ag-dia.hoje .ag-num{background:var(--lar);color:var(--lar-escuro)}
+.ag-chip{display:block;font-size:10.5px;font-weight:600;line-height:16px;padding:0 4px;border-radius:4px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ag-mais{font-size:11px;color:var(--txt2);padding:0 4px;font-weight:700}
+.ag-dica{font-size:13px;color:var(--txt3);margin-top:10px}
+@media (min-width:600px){.ag-dia{min-height:104px;padding:4px}.ag-chip{font-size:12px;line-height:19px;padding:0 6px}.ag-chip:hover{filter:brightness(1.12)}}
+.ag-rolagem{position:relative;border:1px solid var(--linha);border-radius:var(--r);background:var(--bg2);overflow-y:auto;max-height:calc(100dvh - 250px - env(safe-area-inset-bottom,0px));min-height:320px;overscroll-behavior:contain}
+.ag-horas{position:relative}
+.ag-hora{height:48px;border-top:1px solid var(--linha);position:relative}
+.ag-hora:first-child{border-top:0}
+.ag-hora span{position:absolute;left:8px;top:4px;font-size:11px;color:var(--txt3);font-variant-numeric:tabular-nums}
+.ag-eventos{position:absolute;top:0;bottom:0;left:52px;right:6px}
+.ag-ev{position:absolute;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;border-radius:6px;padding:3px 7px;color:#fff;text-align:left;overflow:hidden;font-size:12px;line-height:1.3;box-shadow:0 0 0 1px rgba(12,22,38,.6)}
+.ag-ev:active{filter:brightness(1.12)}
+.ag-ev b{display:block;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ag-ev span{display:block;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ag-agora{position:absolute;left:-6px;right:0;height:2px;background:var(--erro);z-index:2;pointer-events:none}
+.ag-agora::before{content:"";position:absolute;left:-4px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--erro)}
+.ev-cab{display:flex;align-items:flex-start;gap:12px;min-width:0}
+.ev-cab h2{overflow-wrap:anywhere}
+.ev-cor{width:14px;height:14px;border-radius:4px;margin-top:5px;flex-shrink:0}
+.ev-sub{font-size:14px;color:var(--txt2);margin-top:3px}
+.ev-totais{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ev-totais div{background:var(--sup);border:1px solid var(--linha);border-radius:8px;padding:10px 12px}
+.ev-totais span{display:block;font-size:13px;color:var(--txt2);font-weight:600}
+.ev-totais strong{font:700 26px/1.15 var(--fonte-c);font-variant-numeric:tabular-nums}
+.tec{background:var(--sup);border:1px solid var(--linha);border-radius:var(--r);padding:12px 14px}
+.tec-topo{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.tec-topo h3{font-size:17px;font-weight:600}
+.tec-topo strong{font:700 21px/1 var(--fonte-c);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tec-linha{font-size:14px;color:var(--txt2);margin-top:4px}
 </style>
 </head>
 <body>
@@ -275,7 +368,7 @@ textarea.inp{height:auto;min-height:84px;padding:10px 12px;resize:vertical;line-
 
     <div id="demoLogin" class="aviso-demo hidden">
       <span><b>Modo demonstração.</b> Nenhum servidor configurado: os dados ficam só neste navegador.</span>
-      <span>Para testar, entre com <b>Demo</b> e senha <b>1234</b>. Um ID de outro usuário para usar como referência: <b>RT-4F7K2P</b>.</span>
+      <span>Para testar, entre com <b>Demo</b> e senha <b>1234</b>. Para ver a Agenda de administrador, entre com <b>Gestor</b> e senha <b>1234</b>. Um ID de outro usuário para usar como referência: <b>RT-4F7K2P</b>.</span>
       <button type="button" id="btnSimular200" class="btn-texto">Simular link de registro (?200)</button>
     </div>
 
@@ -336,8 +429,27 @@ textarea.inp{height:auto;min-height:84px;padding:10px 12px;resize:vertical;line-
 
   <main class="wrap">
     <section id="vPagas">
-      <p class="dica">Recebeu um ID de um colega? <b>Segure o botão Nova paga</b> para preencher a partir dele.</p>
+      <p class="dica">Toque num mês para ver as pagas. <b>Segure uma paga</b> para editar. <b>Segure Nova paga</b> para usar o ID de um colega.</p>
       <div id="listaPagas"></div>
+    </section>
+
+    <section id="vAgenda" class="hidden" aria-label="Agenda de eventos">
+      <div class="ag-cab">
+        <div class="ag-cab-esq">
+          <button type="button" id="agVoltar" class="ag-voltar hidden" aria-label="Voltar para o mês"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg><span>Mês</span></button>
+          <h2 id="agTitulo"></h2>
+        </div>
+        <div class="ag-cab-dir">
+          <button type="button" id="agHoje" class="ag-hoje">Hoje</button>
+          <button type="button" id="agAnt" class="ag-seta" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg></button>
+          <button type="button" id="agProx" class="ag-seta" aria-label="Próximo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="ag-sub">
+        <p class="ag-resumo" id="agResumo"></p>
+        <button type="button" id="agAtualizar" class="ag-seta" aria-label="Atualizar agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg></button>
+      </div>
+      <div id="agCorpo"></div>
     </section>
 
     <section id="vEnvios" class="hidden">
@@ -359,6 +471,10 @@ textarea.inp{height:auto;min-height:84px;padding:10px 12px;resize:vertical;line-
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
         Pagas
       </button>
+      <button type="button" class="aba hidden" data-view="agenda" id="abaAgenda">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h3M7 17h3M14 14h3"/></svg>
+        Agenda
+      </button>
       <button type="button" id="btnNova" class="btn-nova" aria-label="Nova paga. Segure para usar um ID de referência.">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
         <span>Nova paga</span>
@@ -379,6 +495,7 @@ textarea.inp{height:auto;min-height:84px;padding:10px 12px;resize:vertical;line-
       <button type="button" class="fechar" data-fechar aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
     <div class="painel-corpo">
+      <p id="editInfo" class="edit-info hidden"></p>
       <div id="refChip" class="ref-chip hidden">
         <span>Preenchida a partir de <b id="refChipId"></b></span>
         <button type="button" id="refLimpar" class="btn-texto">Remover</button>
@@ -420,6 +537,14 @@ textarea.inp{height:auto;min-height:84px;padding:10px 12px;resize:vertical;line-
           <button type="button" data-tipo="operacao" aria-pressed="false">Operação</button>
           <button type="button" data-tipo="backdrop" aria-pressed="false">Backdrop</button>
         </div>
+        <div id="backdropBox" class="qtd-box hidden">
+          <span class="qtd-rot" id="rBd">Quantidade de backdrops</span>
+          <div class="stepper" role="group" aria-labelledby="rBd">
+            <button type="button" id="bdMenos" aria-label="Diminuir quantidade">−</button>
+            <output id="bdQtd" aria-live="polite">1</output>
+            <button type="button" id="bdMais" aria-label="Aumentar quantidade">+</button>
+          </div>
+        </div>
       </div>
 
       <div class="campo">
@@ -459,6 +584,7 @@ textarea.inp{height:auto;min-height:84px;padding:10px 12px;resize:vertical;line-
         </div>
       </div>
 
+      <div class="aviso-retro hidden" id="avisoRetro" role="status"></div>
       <div class="calculo" id="oCalculo" aria-live="polite"></div>
     </div>
     <div class="painel-rodape">
@@ -502,6 +628,17 @@ textarea.inp{height:auto;min-height:84px;padding:10px 12px;resize:vertical;line-
       <button type="button" class="btn-sec" id="btnConfCancel">Cancelar</button>
       <button type="button" class="btn-perigo" id="btnConfOk">Confirmar</button>
     </div>
+  </div>
+</div>
+
+<!-- ======================= EVENTO (AGENDA DO ADM) ======================= -->
+<div class="sheet" id="sheetEvento">
+  <div class="painel painel-alto" role="dialog" aria-modal="true" aria-labelledby="tEvento">
+    <div class="painel-cab">
+      <div class="ev-cab"><span class="ev-cor" id="evCor"></span><div><h2 id="tEvento"></h2><p class="ev-sub" id="evSub"></p></div></div>
+      <button type="button" class="fechar" data-fechar aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="painel-corpo" id="evCorpo"></div>
   </div>
 </div>
 
@@ -569,10 +706,12 @@ const REGRAS = {
   pagaSemana: 130,
   pagaFimDeSemana: 280,
   pagaFeriado: 280,
-  bonusBackdrop: 80,
+  bonusBackdrop: 80,           // por backdrop
   horasMinMontagemSemana: 10,  // montagem em dia útil só vale com MAIS de 10 h
   limite1: 12,                 // até 12 h: 1 paga
-  limite2: 18                  // até 18 h: 1,5 paga; acima: 2 pagas
+  limite2: 18,                 // até 18 h: 1,5 paga; acima: 2 pagas
+  prazoRetroativa: 5,          // registrar MAIS de 5 dias úteis após o fim = retroativa
+  maxBackdrop: 10
 };
 
 /* ============================================================================
@@ -581,21 +720,118 @@ const REGRAS = {
 const MODO_DEMO = !URL_WEBAPP;
 let registroLiberado = new URLSearchParams(location.search).has(CODIGO_REGISTRO);
 const CHAVE_SESSAO = 'rt_pagas_sessao';
-const CHAVE_DEMO = 'rt_pagas_demo_db';
+const CHAVE_DEMO = 'rt_pagas_demo_db_v2';
+const PREFIXO_CACHE = 'rt_pagas_cache_v2:';
 
-let sessao = null;    // {token, nome}
-let PAGAS = [];
+let sessao = null;     // {token, nome, adm}
 let EMPRESAS = [];
 let ENVIOS = [];
+
+// Lista de pagas, carregada mês a mês
+let MESES_RES = null;  // [{mes:'2026-09', qtd, total, assinatura}] — null = ainda não sabemos
+let PAGAS_MES = {};    // mes -> pagas daquele mês (lista completa)
+let ASSIN_MES = {};    // mes -> assinatura do servidor quando a lista foi guardada
+const ABERTOS = new Set();
+const CARREGANDO = new Set();
+const ERRO_MES = {};
+let SERVIDOR_OK = false;   // já recebeu a lista de meses do servidor nesta abertura
+let ERRO_SYNC = '';
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
 const MESES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 const DIAS = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const DIAS_LONGO = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
 const TIPOS = {montagem:'Montagem', operacao:'Operação', backdrop:'Backdrop'};
 const ORDEM_TIPOS = ['montagem','operacao','backdrop'];
 const ICONE_COPIAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+const ICONE_CHEV = '<svg class="mes-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>';
+
+/* ============================================================================
+   CÁLCULO DA PAGA  (o Apps Script repete esta mesma lógica)
+   ========================================================================== */
+function calcularPaga({inicio, fim, tipos, especial, valorCustom, ressarcimento, backdropQtd}){
+  const horas = (fim - inicio) / 36e5;
+  const dow = inicio.getDay();                 // o dia de início decide
+  const fds = dow === 0 || dow === 6;
+  const feriado = especial === 'feriado';
+  const dia = feriado ? 'feriado' : (fds ? 'fim de semana' : 'útil');
+
+  let base;
+  if(especial === 'custom') base = Number(valorCustom) || 0;
+  else if(feriado) base = REGRAS.pagaFeriado;
+  else if(fds) base = REGRAS.pagaFimDeSemana;
+  else base = REGRAS.pagaSemana;
+
+  const op = tipos.includes('operacao');
+  const mont = tipos.includes('montagem');
+  const back = tipos.includes('backdrop');
+  const qtd = back ? Math.max(1, Math.round(Number(backdropQtd) || 1)) : 0;
+
+  let vale, motivo = '';
+  if(especial === 'custom') vale = true;  // customizada: sempre vale (multiplicador mínimo 1), com qualquer tipo e duração
+  else if(back && !op && !mont){ vale = false; motivo = 'backdrop sozinho não tem paga, só o bônus'; }
+  else if(op) vale = true;
+  else if(fds || feriado) vale = true;
+  else if(horas > REGRAS.horasMinMontagemSemana) vale = true;
+  else { vale = false; motivo = `montagem em dia útil precisa passar de ${REGRAS.horasMinMontagemSemana} h`; }
+
+  const faixa = horas <= REGRAS.limite1 ? 1 : horas <= REGRAS.limite2 ? 1.5 : 2;
+  const mult = vale ? faixa : 0;
+  const pagaHoras = Math.round(base * mult * 100) / 100;
+  const bonus = REGRAS.bonusBackdrop * qtd;
+  const ress = Number(ressarcimento) || 0;
+  const total = Math.round((pagaHoras + bonus + ress) * 100) / 100;
+
+  return {horas: Math.round(horas*100)/100, dia, base, vale, motivo, faixa, mult, pagaHoras, bonus, backdropQtd: qtd, ress, total};
+}
+function calcularDePaga(p){
+  return calcularPaga({
+    inicio: deLocalISO(p.inicio), fim: deLocalISO(p.fim), tipos: p.tipos,
+    especial: p.especial.tipo, valorCustom: p.especial.valor,
+    ressarcimento: p.ressarcimento.ativo ? p.ressarcimento.valor : 0,
+    backdropQtd: p.backdropQtd
+  });
+}
+function textoFaixa(f){
+  return f === 1 ? `até ${REGRAS.limite1} h: 1 paga`
+       : f === 1.5 ? `mais de ${REGRAS.limite1} h: 1,5 paga`
+       : `mais de ${REGRAS.limite2} h: 2 pagas`;
+}
+function htmlCalculo(c, especial){
+  const nomeDia = c.dia === 'útil' ? 'Dia útil' : c.dia === 'fim de semana' ? 'Fim de semana' : 'Feriado';
+  const linhas = [
+    ['Dia', nomeDia + (especial === 'custom' ? ', valor customizado' : ''), ''],
+    ['Paga base', brl(c.base), ''],
+    ['Horas', `${fmtHoras(c.horas)} (${textoFaixa(c.faixa)})`, ''],
+    ['Paga', c.vale ? `${brl(c.base)} × ${fmtMult(c.mult)} = ${brl(c.pagaHoras)}` : `${brl(0)}: ${c.motivo}`, c.vale ? '' : 'calc-zero']
+  ];
+  const qtd = c.backdropQtd || (c.bonus ? Math.round(c.bonus / REGRAS.bonusBackdrop) : 0);
+  if(c.bonus) linhas.push([qtd > 1 ? `Bônus backdrop (${qtd} × ${brl(REGRAS.bonusBackdrop)})` : 'Bônus backdrop', '+ ' + brl(c.bonus), '']);
+  if(c.ress) linhas.push(['Ressarcimento', '+ ' + brl(c.ress), '']);
+  linhas.push(['Total', brl(c.total), 'calc-total']);
+  return `<dl class="calc">${linhas.map(([a,b,cl]) => `<div class="${cl}"><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
+}
+
+// Retroativa: registrada MAIS de N dias úteis (seg a sex) depois do dia do fim do evento.
+const dataISO = d => `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+function diasUteisDepois(de, ate){   // datas "AAAA-MM-DD"
+  const a = de.split('-').map(Number), b = ate.split('-').map(Number);
+  const fim = Date.UTC(b[0], b[1]-1, b[2]);
+  let t = Date.UTC(a[0], a[1]-1, a[2]), n = 0;
+  for(let k = 0; k < 4000; k++){
+    t += 864e5;
+    if(t > fim) break;
+    const d = new Date(t).getUTCDay();
+    if(d !== 0 && d !== 6) n++;
+  }
+  return n;
+}
+function previaRetroativa(fim, dataRegistro){
+  const dias = diasUteisDepois(dataISO(fim), dataISO(dataRegistro));
+  return {sim: dias > REGRAS.prazoRetroativa, dias};
+}
 
 /* ============================================================================
    ARMAZENAMENTO LOCAL (sessão)
@@ -657,69 +893,6 @@ function normalizarId(s){
   let t = String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
   if(t.length === 8 && t.startsWith('RT')) t = t.slice(2);
   return t ? 'RT-' + t : '';
-}
-
-/* ============================================================================
-   CÁLCULO DA PAGA  (o Apps Script repete esta mesma lógica)
-   ========================================================================== */
-function calcularPaga({inicio, fim, tipos, especial, valorCustom, ressarcimento}){
-  const horas = (fim - inicio) / 36e5;
-  const dow = inicio.getDay();                 // o dia de início decide
-  const fds = dow === 0 || dow === 6;
-  const feriado = especial === 'feriado';
-  const dia = feriado ? 'feriado' : (fds ? 'fim de semana' : 'útil');
-
-  let base;
-  if(especial === 'custom') base = Number(valorCustom) || 0;
-  else if(feriado) base = REGRAS.pagaFeriado;
-  else if(fds) base = REGRAS.pagaFimDeSemana;
-  else base = REGRAS.pagaSemana;
-
-  const op = tipos.includes('operacao');
-  const mont = tipos.includes('montagem');
-  const back = tipos.includes('backdrop');
-
-  let vale, motivo = '';
-  if(especial === 'custom') vale = true;  // customizada: sempre vale (multiplicador mínimo 1), com qualquer tipo e duração
-  else if(back && !op && !mont){ vale = false; motivo = 'backdrop sozinho não tem paga, só o bônus'; }
-  else if(op) vale = true;
-  else if(fds || feriado) vale = true;
-  else if(horas > REGRAS.horasMinMontagemSemana) vale = true;
-  else { vale = false; motivo = `montagem em dia útil precisa passar de ${REGRAS.horasMinMontagemSemana} h`; }
-
-  const faixa = horas <= REGRAS.limite1 ? 1 : horas <= REGRAS.limite2 ? 1.5 : 2;
-  const mult = vale ? faixa : 0;
-  const pagaHoras = Math.round(base * mult * 100) / 100;
-  const bonus = back ? REGRAS.bonusBackdrop : 0;
-  const ress = Number(ressarcimento) || 0;
-  const total = Math.round((pagaHoras + bonus + ress) * 100) / 100;
-
-  return {horas: Math.round(horas*100)/100, dia, base, vale, motivo, faixa, mult, pagaHoras, bonus, ress, total};
-}
-function calcularDePaga(p){
-  return calcularPaga({
-    inicio: deLocalISO(p.inicio), fim: deLocalISO(p.fim), tipos: p.tipos,
-    especial: p.especial.tipo, valorCustom: p.especial.valor,
-    ressarcimento: p.ressarcimento.ativo ? p.ressarcimento.valor : 0
-  });
-}
-function textoFaixa(f){
-  return f === 1 ? `até ${REGRAS.limite1} h: 1 paga`
-       : f === 1.5 ? `mais de ${REGRAS.limite1} h: 1,5 paga`
-       : `mais de ${REGRAS.limite2} h: 2 pagas`;
-}
-function htmlCalculo(c, especial){
-  const nomeDia = c.dia === 'útil' ? 'Dia útil' : c.dia === 'fim de semana' ? 'Fim de semana' : 'Feriado';
-  const linhas = [
-    ['Dia', nomeDia + (especial === 'custom' ? ', valor customizado' : ''), ''],
-    ['Paga base', brl(c.base), ''],
-    ['Horas', `${fmtHoras(c.horas)} (${textoFaixa(c.faixa)})`, ''],
-    ['Paga', c.vale ? `${brl(c.base)} × ${fmtMult(c.mult)} = ${brl(c.pagaHoras)}` : `${brl(0)}: ${c.motivo}`, c.vale ? '' : 'calc-zero']
-  ];
-  if(c.bonus) linhas.push(['Bônus backdrop', '+ ' + brl(c.bonus), '']);
-  if(c.ress) linhas.push(['Ressarcimento', '+ ' + brl(c.ress), '']);
-  linhas.push(['Total', brl(c.total), 'calc-total']);
-  return `<dl class="calc">${linhas.map(([a,b,cl]) => `<div class="${cl}"><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
 }
 
 /* ============================================================================
@@ -793,29 +966,47 @@ function gerarToken(){
   const a = new Uint8Array(24); crypto.getRandomValues(a);
   return [...a].map(b => b.toString(16).padStart(2,'0')).join('');
 }
+function agoraISO(){ const d = new Date(); d.setMilliseconds(0); return d.toISOString(); }
+function retroativaDe(fimISO, registroISO){
+  return previaRetroativa(deLocalISO(fimISO), new Date(registroISO));
+}
 function semearDemo(){
   const agora = new Date(), y = agora.getFullYear(), m = agora.getMonth();
   const dt = (mo,dia,h,mi) => paraLocalISO(new Date(y, mo, dia, h, mi));
   const d = {
     usuarios: [
-      {nome:'Demo',   senha:b64('1234'),   criado:agora.toISOString()},
-      {nome:'Carlos', senha:b64('carlos'), criado:agora.toISOString()}
+      {nome:'Demo',   senha:b64('1234'),   adm:false},
+      {nome:'Carlos', senha:b64('carlos'), adm:false},
+      {nome:'Bruna',  senha:b64('bruna'),  adm:false},
+      {nome:'Gestor', senha:b64('1234'),   adm:true}
     ],
     sessoes: {},
     empresas: ['Allianz Parque','Alpha Eventos','Expo Center Norte','Grupo Vértice','Maxsoy'],
-    pagas: {Demo:[], Carlos:[]}
+    pagas: {Demo:[], Carlos:[], Bruna:[], Gestor:[]}
   };
   const add = (nome,id,evento,ini,fim,tipos,x={}) => {
-    const p = {id, referencia:null, evento, inicio:ini, fim, tipos, obs:x.obs||'',
-      ressarcimento:{ativo:!!x.ress, valor:x.ress||0},
-      especial:{tipo:x.esp||'nao', valor:null}, registradoEm:agora.toISOString()};
+    const p = {id, referencia:null, evento, inicio:ini, fim, tipos, backdropQtd: tipos.includes('backdrop') ? (x.bd||1) : 0,
+      obs:x.obs||'', ressarcimento:{ativo:!!x.ress, valor:x.ress||0},
+      especial:{tipo:x.esp||'nao', valor:x.espValor||null},
+      registradoEm: x.reg || new Date(Math.min(deLocalISO(fim).getTime() + 864e5, Date.now())).toISOString(), editadoEm:null};
     p.calculo = calcularDePaga(p);
+    p.retroativa = retroativaDe(p.fim, p.registradoEm);
     d.pagas[nome].push(p);
   };
+  // Mês passado
   add('Demo','RT-H8KD3W','Expo Center Norte', dt(m-1,10,7,0),  dt(m-1,10,21,30), ['montagem','operacao'], {obs:'Montagem do palco principal.'});
-  add('Demo','RT-P2MX7B','Maxsoy',            dt(m-1,14,9,0),  dt(m-1,14,18,0),  ['montagem']);
+  add('Demo','RT-P2MX7B','Maxsoy',            dt(m-1,14,9,0),  dt(m-1,14,18,0),  ['montagem'],
+      {reg: new Date(y, m-1, 30, 10, 0).toISOString()});  // registrada com atraso: retroativa
+  // Mês atual
   add('Demo','RT-9QFZ4N','Alpha Eventos',     dt(m,2,6,30),    dt(m,2,19,0),     ['operacao','backdrop'], {ress:30, obs:'Café da manhã.'});
+  add('Demo','RT-K7WN3C','Allianz Parque',    dt(m,6,9,0),     dt(m,6,22,0),     ['operacao'], {esp:'feriado'});
   add('Carlos','RT-4F7K2P','Allianz Parque',  dt(m,6,8,0),     dt(m,6,23,30),    ['montagem','operacao'], {esp:'feriado'});
+  add('Bruna','RT-B3RT9X','Allianz Parque',   dt(m,6,14,0),    dt(m,6,23,30),    ['operacao'], {esp:'feriado', ress:50, obs:'Jantar.'});
+  add('Carlos','RT-M5XQ8D','Expo Center Norte', dt(m,12,7,0),  dt(m,12,19,0),    ['montagem','backdrop'], {bd:2});
+  add('Bruna','RT-T6HV2A','Expo Center Norte',  dt(m,12,7,0),  dt(m,12,17,0),    ['montagem','backdrop'], {bd:2});
+  add('Bruna','RT-Q9ZE4M','Maxsoy',           dt(m,12,18,0),   dt(m,13,2,0),     ['operacao']);
+  add('Gestor','RT-V2NC7R','Grupo Vértice',   dt(m,20,8,0),    dt(m,20,18,0),    ['montagem','operacao']);
+  add('Carlos','RT-W8PL5K','Grupo Vértice',   dt(m,20,8,0),    dt(m,20,18,0),    ['montagem','operacao']);
   return d;
 }
 function demoDB(){
@@ -825,16 +1016,52 @@ function demoDB(){
   store.set(CHAVE_DEMO, DEMO_DB);
   return DEMO_DB;
 }
+// Hash simples e estável, só para a assinatura do mês na demonstração.
+function hashTexto(s){ let h = 5381; for(let i=0;i<s.length;i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; return h.toString(16); }
+function demoResumoMes(pagas, mes){
+  const lista = pagas.filter(p => p.inicio.slice(0,7) === mes);
+  return {mes, qtd: lista.length,
+    total: Math.round(lista.reduce((s,p) => s + p.calculo.total, 0) * 100) / 100,
+    assinatura: lista.length ? hashTexto(lista.map(p => [p.id, p.inicio, p.fim, p.calculo.total, p.backdropQtd, p.editadoEm||p.registradoEm].join('|')).sort().join('\n')) : ''};
+}
+function demoValidar(p){
+  const evento = String(p.evento||'').trim();
+  const ini = deLocalISO(p.inicio), fim = deLocalISO(p.fim);
+  const tipos = ORDEM_TIPOS.filter(t => (p.tipos||[]).includes(t));
+  const espTipo = ['nao','feriado','custom'].includes(p.especial?.tipo) ? p.especial.tipo : 'nao';
+  const espValor = espTipo === 'custom' ? Number(p.especial.valor) : null;
+  const ressAtivo = !!p.ressarcimento?.ativo;
+  const ressValor = ressAtivo ? Number(p.ressarcimento.valor) : 0;
+  if(!evento) return {erro:'Informe o evento.'};
+  if(!ini || !fim || fim <= ini) return {erro:'Início e fim inválidos.'};
+  if(!tipos.length) return {erro:'Escolha pelo menos um tipo.'};
+  if(espTipo === 'custom' && !(espValor > 0)) return {erro:'Informe o valor da paga customizada.'};
+  if(ressAtivo && !(ressValor > 0)) return {erro:'Informe o valor do ressarcimento.'};
+  let qtd = 0;
+  if(tipos.includes('backdrop')){
+    qtd = Math.round(Number(p.backdropQtd)); if(!(qtd >= 1)) qtd = 1;
+    if(qtd > REGRAS.maxBackdrop) return {erro:`No máximo ${REGRAS.maxBackdrop} backdrops por paga.`};
+  }
+  return {dados:{evento, inicio:p.inicio, fim:p.fim, tipos, backdropQtd:qtd, obs:String(p.obs||'').slice(0,1000),
+    ressarcimento:{ativo:ressAtivo, valor:ressValor}, especial:{tipo:espTipo, valor:espValor}}};
+}
 async function servidorDemo(req){
   await new Promise(r => setTimeout(r, 250 + Math.random()*300));
   const d = demoDB();
   const salvar = () => store.set(CHAVE_DEMO, d);
   const acharUsuario = n => d.usuarios.find(u => norm(u.nome) === norm(n));
   const exigirSessao = () => {
-    const n = d.sessoes[req.token];
-    if(!n) throw {ok:false, codigo:'SESSAO', erro:'Sua sessão terminou. Entre de novo.'};
-    return n;
+    const u = acharUsuario(d.sessoes[req.token]);
+    if(!u) throw {ok:false, codigo:'SESSAO', erro:'Sua sessão terminou. Entre de novo.'};
+    return u;
   };
+  const empresa = (evento) => {
+    const e = d.empresas.find(x => norm(x) === norm(evento));
+    if(e) return e;
+    d.empresas.push(evento); d.empresas.sort((a,b) => a.localeCompare(b,'pt-BR'));
+    return evento;
+  };
+  const existeId = id => Object.values(d.pagas).some(l => l.some(x => x.id === id));
   try{
     switch(req.action){
       case 'registrar': {
@@ -843,74 +1070,90 @@ async function servidorDemo(req){
         if(nome.length < 2) return {ok:false, erro:'Digite um nome com pelo menos 2 letras.'};
         if(String(req.senha||'').length < 4) return {ok:false, erro:'A senha precisa ter pelo menos 4 caracteres.'};
         if(acharUsuario(nome)) return {ok:false, erro:'Esse nome já está cadastrado.'};
-        d.usuarios.push({nome, senha:b64(req.senha), criado:new Date().toISOString()});
+        d.usuarios.push({nome, senha:b64(req.senha), adm:false});
         d.pagas[nome] = [];
         const token = gerarToken(); d.sessoes[token] = nome; salvar();
-        return {ok:true, token, nome};
+        return {ok:true, token, nome, adm:false};
       }
       case 'login': {
         const u = acharUsuario(req.nome);
         if(!u) return {ok:false, erro:'Usuário não encontrado.'};
         if(u.senha !== b64(String(req.senha||''))) return {ok:false, erro:'Senha incorreta.'};
         const token = gerarToken(); d.sessoes[token] = u.nome; salvar();
-        return {ok:true, token, nome:u.nome};
+        return {ok:true, token, nome:u.nome, adm:!!u.adm};
       }
-      case 'sessao': { const nome = exigirSessao(); return {ok:true, nome}; }
+      case 'sessao': { const u = exigirSessao(); return {ok:true, nome:u.nome, adm:!!u.adm}; }
       case 'logout': { delete d.sessoes[req.token]; salvar(); return {ok:true}; }
-      case 'listar': { const nome = exigirSessao(); return {ok:true, pagas:d.pagas[nome]||[]}; }
       case 'empresas': { exigirSessao(); return {ok:true, empresas:d.empresas}; }
+      case 'meses': {
+        const u = exigirSessao(); const l = d.pagas[u.nome] || [];
+        const meses = [...new Set(l.map(p => p.inicio.slice(0,7)))].sort().reverse();
+        return {ok:true, meses: meses.map(m => demoResumoMes(l, m))};
+      }
+      case 'listarMes': {
+        const u = exigirSessao(); const l = d.pagas[u.nome] || [];
+        if(!/^\d{4}-\d{2}$/.test(req.mes||'')) return {ok:false, erro:'Mês inválido.'};
+        return {ok:true, mes:req.mes, pagas:l.filter(p => p.inicio.slice(0,7) === req.mes), resumo:demoResumoMes(l, req.mes)};
+      }
       case 'referencia': {
         exigirSessao();
         const id = normalizarId(req.id);
         for(const n in d.pagas){
           const p = d.pagas[n].find(x => x.id === id);
-          // devolve só o necessário: nada de valores, tipos ou observações do colega
           if(p) return {ok:true, id:p.id, evento:p.evento, inicio:p.inicio, fim:p.fim, feriado:p.especial.tipo==='feriado'};
         }
         return {ok:false, erro:'ID não encontrado. Confira o código com quem enviou.'};
       }
       case 'adicionar': {
-        const nome = exigirSessao();
-        const p = req.paga || {};
-        let evento = String(p.evento||'').trim();
-        const ini = deLocalISO(p.inicio), fim = deLocalISO(p.fim);
-        const tipos = ORDEM_TIPOS.filter(t => (p.tipos||[]).includes(t));
-        const espTipo = ['nao','feriado','custom'].includes(p.especial?.tipo) ? p.especial.tipo : 'nao';
-        const espValor = espTipo === 'custom' ? Number(p.especial.valor) : null;
-        const ressAtivo = !!p.ressarcimento?.ativo;
-        const ressValor = ressAtivo ? Number(p.ressarcimento.valor) : 0;
-        if(!evento) return {ok:false, erro:'Informe o evento.'};
-        if(!ini || !fim || fim <= ini) return {ok:false, erro:'Início e fim inválidos.'};
-        if(!tipos.length) return {ok:false, erro:'Escolha pelo menos um tipo.'};
-        if(espTipo === 'custom' && !(espValor > 0)) return {ok:false, erro:'Informe o valor da paga customizada.'};
-        if(ressAtivo && !(ressValor > 0)) return {ok:false, erro:'Informe o valor do ressarcimento.'};
-        const existente = d.empresas.find(e => norm(e) === norm(evento));
-        if(existente) evento = existente;
-        else { d.empresas.push(evento); d.empresas.sort((a,b) => a.localeCompare(b,'pt-BR')); }
-        const paga = {
-          id: gerarId(id => Object.values(d.pagas).some(l => l.some(x => x.id === id))),
-          referencia: p.referencia ? normalizarId(p.referencia) : null,
-          evento, inicio:p.inicio, fim:p.fim, tipos, obs:String(p.obs||'').slice(0,1000),
-          ressarcimento:{ativo:ressAtivo, valor:ressValor},
-          especial:{tipo:espTipo, valor:espValor},
-          registradoEm: new Date().toISOString()
-        };
-        paga.calculo = calcularDePaga(paga);   // o servidor recalcula; o valor dele é o que vale
-        d.pagas[nome].push(paga); salvar();
-        return {ok:true, paga};
+        const u = exigirSessao();
+        const v = demoValidar(req.paga || {}); if(v.erro) return {ok:false, erro:v.erro};
+        const ref = normalizarId(req.paga.referencia);
+        const paga = Object.assign({id:gerarId(existeId), referencia: /^RT-[A-Z0-9]{6}$/.test(ref) ? ref : null}, v.dados,
+          {registradoEm:agoraISO(), editadoEm:null});
+        paga.evento = empresa(v.dados.evento);
+        paga.calculo = calcularDePaga(paga);
+        paga.retroativa = retroativaDe(paga.fim, paga.registradoEm);
+        d.pagas[u.nome].push(paga); salvar();
+        return {ok:true, paga, meses:[demoResumoMes(d.pagas[u.nome], paga.inicio.slice(0,7))]};
+      }
+      case 'editar': {
+        const u = exigirSessao(); const l = d.pagas[u.nome] || [];
+        const i = l.findIndex(x => x.id === req.id);
+        if(i < 0) return {ok:false, erro:'Paga não encontrada. Ela pode ter sido excluída.'};
+        const atual = l[i], versaoAtual = atual.editadoEm || atual.registradoEm;
+        if(req.versao && Math.abs(Date.parse(req.versao) - Date.parse(versaoAtual)) >= 1500)
+          return {ok:false, codigo:'CONFLITO', erro:'Esta paga foi alterada em outro lugar. Abra de novo para ver a versão atual.'};
+        const v = demoValidar(req.paga || {}); if(v.erro) return {ok:false, erro:v.erro};
+        let editadoEm = agoraISO();
+        if(Date.parse(editadoEm) - Date.parse(versaoAtual) < 2000) editadoEm = new Date(Math.floor(Date.parse(versaoAtual)/1000)*1000 + 2000).toISOString();
+        const nova = Object.assign({id:atual.id, referencia:atual.referencia}, v.dados, {registradoEm:atual.registradoEm, editadoEm});
+        nova.evento = empresa(v.dados.evento);
+        nova.calculo = calcularDePaga(nova);
+        nova.retroativa = retroativaDe(nova.fim, nova.registradoEm);
+        l[i] = nova; salvar();
+        const meses = [...new Set([atual.inicio.slice(0,7), nova.inicio.slice(0,7)])];
+        return {ok:true, paga:nova, meses: meses.map(m => demoResumoMes(l, m))};
       }
       case 'excluir': {
-        const nome = exigirSessao();
-        const l = d.pagas[nome] || [];
+        const u = exigirSessao(); const l = d.pagas[u.nome] || [];
         const i = l.findIndex(x => x.id === req.id);
         if(i < 0) return {ok:false, erro:'Paga não encontrada.'};
+        const mes = l[i].inicio.slice(0,7);
         l.splice(i,1); salvar();
-        return {ok:true};
+        return {ok:true, meses:[demoResumoMes(l, mes)]};
+      }
+      case 'admMes': {
+        const u = exigirSessao();
+        if(!u.adm) return {ok:false, codigo:'ADM', erro:'Só administradores podem ver a agenda.'};
+        const out = [];
+        d.usuarios.forEach(x => (d.pagas[x.nome]||[]).forEach(p => { if(p.inicio.slice(0,7) === req.mes) out.push(Object.assign({}, p, {tecnico:x.nome})); }));
+        return {ok:true, mes:req.mes, pagas: out.sort((a,b) => a.inicio.localeCompare(b.inicio))};
       }
       default: return {ok:false, erro:'Ação desconhecida: ' + req.action};
     }
   }catch(e){
     if(e && e.codigo) return e;
+    console.error(e);
     return {ok:false, erro:'Erro no servidor de demonstração.'};
   }
 }
@@ -938,23 +1181,41 @@ function ocupado(btn, texto){
   if(texto){ btn.dataset.txt = btn.textContent; btn.textContent = texto; btn.disabled = true; }
   else { btn.textContent = btn.dataset.txt || btn.textContent; btn.disabled = false; }
 }
+function guardarSessao(){
+  return store.set(CHAVE_SESSAO, sessao);
+}
 function iniciarSessao(r){
-  sessao = {token:r.token, nome:r.nome};
-  if(!store.set(CHAVE_SESSAO, sessao)) toast('O navegador bloqueou o armazenamento. Na próxima visita, você vai precisar entrar de novo.', true);
+  sessao = {token:r.token, nome:r.nome, adm:!!r.adm};
+  if(!guardarSessao()) toast('O navegador bloqueou o armazenamento. Na próxima visita, você vai precisar entrar de novo.', true);
   entrarApp();
-  carregarDados();
+  sincronizar();
 }
 function entrarApp(){
   $('#telaLogin').classList.add('hidden');
   $('#telaApp').classList.remove('hidden');
   $('#demoApp').classList.toggle('hidden', !MODO_DEMO);
   $('#uNome').textContent = sessao.nome;
+  SERVIDOR_OK = false; ERRO_SYNC = '';
+  ABERTOS.clear(); CARREGANDO.clear();
+  Object.keys(ERRO_MES).forEach(k => delete ERRO_MES[k]);
+  carregarCache();
+  atualizarAdmUI();
   irPara('pagas');
-  $('#listaPagas').innerHTML = '<div class="vazio">Carregando pagas…</div>';
+  renderPagas();
+}
+function atualizarAdmUI(){
+  const adm = !!(sessao && sessao.adm);
+  $('#abaAgenda').classList.toggle('hidden', !adm);
+  $('.barra-in').classList.toggle('com-agenda', adm);
+  if(!adm && !$('#vAgenda').classList.contains('hidden')) irPara('pagas');
 }
 function encerrarLocal(){
   store.del(CHAVE_SESSAO);
-  sessao = null; PAGAS = []; EMPRESAS = [];
+  apagarCaches();          // não deixa pagas guardadas num aparelho emprestado
+  sessao = null; EMPRESAS = [];
+  MESES_RES = null; PAGAS_MES = {}; ASSIN_MES = {};
+  ABERTOS.clear(); CARREGANDO.clear();
+  AG.dados = {}; AG.visao = 'mes'; AG.dia = null;
   $$('.sheet.aberto').forEach(s => fecharSheet(s.id));
   mostrarLogin();
 }
@@ -998,62 +1259,162 @@ $('#btnResetDemo').addEventListener('click', async () => {
 });
 
 /* ============================================================================
-   DADOS E LISTA DE PAGAS
+   CACHE LOCAL DAS PAGAS
+   O servidor sempre vence: o que vier dele substitui o que estiver guardado.
    ========================================================================== */
-async function carregarDados(){
-  const [a, b] = await Promise.all([api('listar'), api('empresas')]);
-  if(!sessao) return;
-  if(b.ok) EMPRESAS = b.empresas || [];
-  if(a.ok){ PAGAS = a.pagas || []; renderPagas(); }
-  else {
-    $('#listaPagas').innerHTML = `<div class="vazio"><p>Não foi possível carregar as pagas.</p><p>${esc(a.erro||'')}</p><button type="button" class="btn-sec" id="btnTentar">Tentar de novo</button></div>`;
-    $('#btnTentar').addEventListener('click', () => { $('#listaPagas').innerHTML = '<div class="vazio">Carregando pagas…</div>'; carregarDados(); });
-  }
+function chaveCache(){ return PREFIXO_CACHE + norm(sessao.nome); }
+function salvarCache(){
+  if(!sessao || MESES_RES === null) return;
+  store.set(chaveCache(), {meses:MESES_RES, pagas:PAGAS_MES, assin:ASSIN_MES, salvoEm:Date.now()});
+}
+function carregarCache(){
+  const c = sessao && store.get(chaveCache());
+  if(c && Array.isArray(c.meses)){ MESES_RES = c.meses; PAGAS_MES = c.pagas || {}; ASSIN_MES = c.assin || {}; }
+  else { MESES_RES = null; PAGAS_MES = {}; ASSIN_MES = {}; }
+}
+function apagarCaches(){
+  try{ Object.keys(localStorage).filter(k => k.startsWith(PREFIXO_CACHE)).forEach(k => localStorage.removeItem(k)); }catch(e){}
+}
+const ordenarMeses = () => MESES_RES.sort((a,b) => b.mes.localeCompare(a.mes));
+
+// Resposta de `meses`: substitui a lista e descarta o que não for compatível.
+function aplicarMesesServidor(lista){
+  const novos = {};
+  lista.forEach(m => novos[m.mes] = m);
+  Object.keys(PAGAS_MES).forEach(mes => {
+    if(!novos[mes] || novos[mes].assinatura !== ASSIN_MES[mes]){ delete PAGAS_MES[mes]; delete ASSIN_MES[mes]; }
+  });
+  [...ABERTOS].forEach(mes => { if(!novos[mes]) ABERTOS.delete(mes); });
+  MESES_RES = lista.slice();
+  ordenarMeses();
+  salvarCache();
+}
+// Resumos que voltam de adicionar/editar/excluir/listarMes.
+// Uma lista local só é mantida se tiver exatamente a quantidade que o servidor informou.
+function aplicarResumos(resumos){
+  if(MESES_RES === null) MESES_RES = [];
+  resumos.forEach(r => {
+    MESES_RES = MESES_RES.filter(m => m.mes !== r.mes);
+    if(r.qtd > 0) MESES_RES.push(r);
+    if(r.qtd > 0 && PAGAS_MES[r.mes] && PAGAS_MES[r.mes].length === r.qtd) ASSIN_MES[r.mes] = r.assinatura;
+    else { delete PAGAS_MES[r.mes]; delete ASSIN_MES[r.mes]; }
+    if(r.qtd === 0) ABERTOS.delete(r.mes);
+  });
+  ordenarMeses();
+  salvarCache();
 }
 
+async function sincronizar(){
+  ERRO_SYNC = '';
+  renderPagas();
+  const [m, e] = await Promise.all([api('meses'), api('empresas')]);
+  if(!sessao) return;
+  if(e.ok) EMPRESAS = e.empresas || [];
+  if(m.ok){
+    SERVIDOR_OK = true;
+    aplicarMesesServidor(m.meses || []);
+    [...ABERTOS].forEach(mes => { if(!PAGAS_MES[mes]) buscarMes(mes); });
+  } else if(m.codigo !== 'SESSAO'){
+    ERRO_SYNC = m.erro || 'Não foi possível falar com o servidor.';
+    if(MESES_RES !== null) toast('Sem conexão com o servidor. Mostrando os dados salvos neste aparelho.', true);
+  }
+  renderPagas();
+}
+
+async function buscarMes(mes){
+  if(CARREGANDO.has(mes)) return;
+  CARREGANDO.add(mes);
+  delete ERRO_MES[mes];
+  renderPagas();
+  const r = await api('listarMes', {mes});
+  CARREGANDO.delete(mes);
+  if(!sessao) return;
+  if(r.ok){
+    PAGAS_MES[mes] = r.pagas || [];
+    aplicarResumos([r.resumo]);
+  } else if(r.codigo !== 'SESSAO'){
+    ERRO_MES[mes] = r.erro || 'Não foi possível carregar este mês.';
+  }
+  renderPagas();
+}
+
+function alternarMes(mes){
+  if(ABERTOS.has(mes)){ ABERTOS.delete(mes); renderPagas(); return; }
+  ABERTOS.add(mes);
+  renderPagas();
+  buscarMes(mes);      // sempre confere com o servidor ao abrir
+}
+
+/* ============================================================================
+   LISTA DE PAGAS
+   ========================================================================== */
 function renderPagas(){
   const el = $('#listaPagas');
-  if(!PAGAS.length){
-    el.innerHTML = '<div class="vazio"><p>Nenhuma paga registrada ainda.</p><p>Toque em <b>Nova paga</b> para lançar a primeira.</p></div>';
+  if(MESES_RES === null){
+    el.innerHTML = ERRO_SYNC
+      ? `<div class="vazio"><p>${esc(ERRO_SYNC)}</p><button type="button" class="btn-sec" data-sincronizar>Tentar de novo</button></div>`
+      : '<div class="vazio">Carregando pagas…</div>';
     return;
   }
-  const ordenadas = [...PAGAS].sort((a,b) => b.inicio.localeCompare(a.inicio));
-  const grupos = new Map();
-  ordenadas.forEach(p => {
-    const k = p.inicio.slice(0,7);
-    if(!grupos.has(k)) grupos.set(k, []);
-    grupos.get(k).push(p);
-  });
-  let h = '';
-  for(const [k, lista] of grupos){
-    const [y, m] = k.split('-').map(Number);
-    const soma = lista.reduce((s,p) => s + ((p.calculo || calcularDePaga(p)).total || 0), 0);
-    h += `<section class="mes">
-      <header class="mes-cab"><h2>${MESES[m-1]} ${y}</h2>
-        <div class="mes-soma"><span>${lista.length} ${lista.length===1?'paga':'pagas'}</span><strong>${brl(soma)}</strong></div>
-      </header>${lista.map(cardPaga).join('')}</section>`;
+  if(!MESES_RES.length){
+    el.innerHTML = SERVIDOR_OK
+      ? '<div class="vazio"><p>Nenhuma paga registrada ainda.</p><p>Toque em <b>Nova paga</b> para lançar a primeira.</p></div>'
+      : '<div class="vazio">Carregando pagas…</div>';
+    return;
   }
-  el.innerHTML = h;
+  const aviso = SERVIDOR_OK ? ''
+    : ERRO_SYNC ? `<div class="mes-erro"><span>Mostrando dados salvos neste aparelho. ${esc(ERRO_SYNC)}</span><button type="button" class="btn-texto" data-sincronizar>Tentar de novo</button></div>`
+    : '<p class="sincronizando">Conferindo com o servidor…</p>';
+  el.innerHTML = aviso + MESES_RES.map(htmlMes).join('');
 }
 
-function cardPaga(p){
-  const c = p.calculo || calcularDePaga(p);
-  const i = deLocalISO(p.inicio), f = deLocalISO(p.fim);
-  const mesmoDia = i.toDateString() === f.toDateString();
-  const quando = `${DIAS[i.getDay()]} ${p2(i.getDate())}/${p2(i.getMonth()+1)}, ${fmtHora(i)} às ${mesmoDia ? '' : `${p2(f.getDate())}/${p2(f.getMonth()+1)} `}${fmtHora(f)}`;
-  const chips = p.tipos.map(t => `<span class="chip">${TIPOS[t]}</span>`).join('')
+function htmlMes(m){
+  const [y, mm] = m.mes.split('-').map(Number);
+  const aberto = ABERTOS.has(m.mes);
+  let corpo = '';
+  if(aberto){
+    const lista = PAGAS_MES[m.mes];
+    if(CARREGANDO.has(m.mes)) corpo += `<p class="mes-status">${lista ? 'Atualizando…' : 'Carregando pagas…'}</p>`;
+    if(lista) corpo += [...lista].sort((a,b) => b.inicio.localeCompare(a.inicio)).map(cardPaga).join('');
+    if(ERRO_MES[m.mes]) corpo += `<div class="mes-erro"><span>${esc(ERRO_MES[m.mes])}</span><button type="button" class="btn-texto" data-tentar="${m.mes}">Tentar de novo</button></div>`;
+  }
+  return `<section class="mes${aberto ? ' aberto' : ''}">
+    <button type="button" class="mes-cab" data-mes="${m.mes}" aria-expanded="${aberto}">
+      <h2>${MESES[mm-1]} ${y}</h2>
+      <span class="mes-soma"><span>${m.qtd} ${m.qtd === 1 ? 'paga' : 'pagas'}</span><strong>${brl(m.total)}</strong>${ICONE_CHEV}</span>
+    </button>
+    ${aberto ? `<div class="mes-corpo">${corpo}</div>` : ''}
+  </section>`;
+}
+
+function chipsPaga(p, c){
+  return p.tipos.map(t => `<span class="chip">${t === 'backdrop' && (p.backdropQtd||1) > 1 ? `Backdrop ×${p.backdropQtd}` : TIPOS[t]}</span>`).join('')
     + (c.dia === 'feriado' ? '<span class="chip chip-dia">Feriado</span>' : c.dia === 'fim de semana' ? '<span class="chip chip-dia">Fim de semana</span>' : '')
     + (p.especial.tipo === 'custom' ? '<span class="chip chip-dia">Customizada</span>' : '')
-    + (p.ressarcimento.ativo ? '<span class="chip">Ressarcimento</span>' : '');
-  return `<article class="paga${c.dia !== 'útil' ? ' paga-destaque' : ''}">
+    + (p.ressarcimento.ativo ? '<span class="chip">Ressarcimento</span>' : '')
+    + (p.retroativa && p.retroativa.sim ? `<span class="chip chip-retro">Retroativa</span>` : '');
+}
+function textoQuando(p){
+  const i = deLocalISO(p.inicio), f = deLocalISO(p.fim);
+  const mesmoDia = i.toDateString() === f.toDateString();
+  return `${DIAS[i.getDay()]} ${p2(i.getDate())}/${p2(i.getMonth()+1)}, ${fmtHora(i)} às ${mesmoDia ? '' : `${p2(f.getDate())}/${p2(f.getMonth()+1)} `}${fmtHora(f)}`;
+}
+function htmlDetalhes(p, c){
+  return `${htmlCalculo(c, p.especial.tipo)}
+    ${p.obs ? `<p class="det-obs"><b>Obs.:</b> ${esc(p.obs)}</p>` : ''}
+    ${p.retroativa && p.retroativa.sim ? `<p class="det-meta det-retro">Retroativa: registrada ${p.retroativa.dias} dias úteis depois do fim do evento (prazo: ${REGRAS.prazoRetroativa}).</p>` : ''}
+    ${p.referencia ? `<p class="det-meta">Criada a partir da referência ${esc(p.referencia)}.</p>` : ''}
+    <p class="det-meta">Registrada em ${fmtDataHora(p.registradoEm)}${p.editadoEm ? `. Editada em ${fmtDataHora(p.editadoEm)}` : ''}.</p>`;
+}
+function cardPaga(p){
+  const c = p.calculo || calcularDePaga(p);
+  return `<article class="paga${c.dia !== 'útil' ? ' paga-destaque' : ''}${p.retroativa && p.retroativa.sim ? ' paga-retro' : ''}" data-id="${esc(p.id)}">
     <div class="paga-topo"><h3>${esc(p.evento)}</h3><strong>${brl(c.total)}</strong></div>
-    <p class="paga-quando">${quando} <span class="paga-horas">${fmtHoras(c.horas)}</span></p>
-    <div class="chips">${chips}</div>
+    <p class="paga-quando">${textoQuando(p)} <span class="paga-horas">${fmtHoras(c.horas)}</span></p>
+    <div class="chips">${chipsPaga(p, c)}</div>
     <details class="paga-det"><summary>Como foi calculado</summary>
-      ${htmlCalculo(c, p.especial.tipo)}
-      ${p.obs ? `<p class="det-obs"><b>Obs.:</b> ${esc(p.obs)}</p>` : ''}
-      ${p.referencia ? `<p class="det-meta">Criada a partir da referência ${esc(p.referencia)}.</p>` : ''}
-      <p class="det-meta">Registrada em ${fmtDataHora(p.registradoEm)}.</p>
+      ${htmlDetalhes(p, c)}
+      <button type="button" class="btn-texto btn-editar" data-editar="${esc(p.id)}">Editar esta paga</button>
     </details>
     <div class="paga-rodape">
       <button type="button" class="btn-id" data-copiar="${esc(p.id)}" aria-label="Copiar o ID ${esc(p.id)}">${ICONE_COPIAR}<span>${esc(p.id)}</span></button>
@@ -1062,12 +1423,66 @@ function cardPaga(p){
   </article>`;
 }
 
-$('#listaPagas').addEventListener('click', e => {
-  const c = e.target.closest('[data-copiar]');
-  if(c){ copiar(c.dataset.copiar); return; }
-  const x = e.target.closest('[data-excluir]');
-  if(x) excluir(x.dataset.excluir);
-});
+function acharPaga(id){
+  for(const mes in PAGAS_MES){
+    const p = PAGAS_MES[mes].find(x => x.id === id);
+    if(p) return p;
+  }
+  return null;
+}
+
+/* ---------- Toque longo no cartão = editar ---------- */
+const toqueCartao = {timer:null, el:null, x:0, y:0, disparou:false};
+function cancelarToqueCartao(){
+  clearTimeout(toqueCartao.timer);
+  if(toqueCartao.el) toqueCartao.el.classList.remove('segurando');
+  toqueCartao.el = null;
+}
+(() => {
+  const lista = $('#listaPagas');
+  lista.addEventListener('pointerdown', e => {
+    const card = e.target.closest('.paga');
+    if(!card || e.target.closest('button')) return;
+    if(e.pointerType === 'mouse' && e.button !== 0) return;
+    cancelarToqueCartao();
+    Object.assign(toqueCartao, {el:card, x:e.clientX, y:e.clientY, disparou:false});
+    card.classList.add('segurando');
+    toqueCartao.timer = setTimeout(() => {
+      toqueCartao.disparou = true;
+      const id = card.dataset.id;
+      cancelarToqueCartao();
+      if(navigator.vibrate) navigator.vibrate(20);
+      abrirEdicao(id);
+    }, 600);
+  });
+  lista.addEventListener('pointermove', e => {
+    if(toqueCartao.el && Math.hypot(e.clientX - toqueCartao.x, e.clientY - toqueCartao.y) > 10) cancelarToqueCartao();
+  });
+  ['pointerup','pointercancel','pointerleave'].forEach(ev => lista.addEventListener(ev, cancelarToqueCartao));
+  window.addEventListener('scroll', cancelarToqueCartao, {passive:true});
+  lista.addEventListener('contextmenu', e => { if(e.target.closest('.paga')) e.preventDefault(); });
+
+  // Fase de captura: um toque longo não pode também abrir/fechar os detalhes.
+  lista.addEventListener('click', e => {
+    if(toqueCartao.disparou){ toqueCartao.disparou = false; e.preventDefault(); e.stopPropagation(); }
+  }, true);
+
+  lista.addEventListener('click', e => {
+    const t = e.target;
+    const mes = t.closest('[data-mes]'); if(mes){ alternarMes(mes.dataset.mes); return; }
+    const tentar = t.closest('[data-tentar]'); if(tentar){ buscarMes(tentar.dataset.tentar); return; }
+    if(t.closest('[data-sincronizar]')){ sincronizar(); return; }
+    const c = t.closest('[data-copiar]'); if(c){ copiar(c.dataset.copiar); return; }
+    const x = t.closest('[data-excluir]'); if(x){ excluir(x.dataset.excluir); return; }
+    const ed = t.closest('[data-editar]'); if(ed){ abrirEdicao(ed.dataset.editar); }
+  });
+})();
+
+function abrirEdicao(id){
+  const p = acharPaga(id);
+  if(!p){ toast('Esta paga não está carregada. Abra o mês de novo.', true); return; }
+  abrirForm({editar: p});
+}
 
 async function copiar(texto){
   let ok = false;
@@ -1083,7 +1498,7 @@ async function copiar(texto){
 }
 
 async function excluir(id){
-  const p = PAGAS.find(x => x.id === id);
+  const p = acharPaga(id);
   if(!p) return;
   const c = p.calculo || calcularDePaga(p);
   const ok = await confirmar({
@@ -1093,12 +1508,19 @@ async function excluir(id){
   });
   if(!ok) return;
   const r = await api('excluir', {id});
-  if(r.ok){ PAGAS = PAGAS.filter(x => x.id !== id); renderPagas(); toast('Paga excluída.'); }
+  if(r.ok){
+    const mes = p.inicio.slice(0,7);
+    if(PAGAS_MES[mes]) PAGAS_MES[mes] = PAGAS_MES[mes].filter(x => x.id !== id);
+    aplicarResumos(r.meses || []);
+    invalidarAgenda([mes]);
+    renderPagas();
+    toast('Paga excluída.');
+  }
   else if(r.codigo !== 'SESSAO') toast(r.erro || 'Não foi possível excluir.', true);
 }
 
 /* ============================================================================
-   GUIA ENVIOS
+   GUIA ENVIOS E NAVEGAÇÃO
    ========================================================================== */
 function renderEnvios(){
   $('#enviosDestino').textContent = MODO_DEMO ? 'simulação neste navegador (URL_WEBAPP vazia)' : URL_WEBAPP;
@@ -1113,10 +1535,13 @@ function renderEnvios(){
 $('#btnLimparEnvios').addEventListener('click', () => { ENVIOS = []; renderEnvios(); });
 
 function irPara(v){
+  if(v === 'agenda' && !(sessao && sessao.adm)) v = 'pagas';
   $('#vPagas').classList.toggle('hidden', v !== 'pagas');
+  $('#vAgenda').classList.toggle('hidden', v !== 'agenda');
   $('#vEnvios').classList.toggle('hidden', v !== 'envios');
   $$('.aba').forEach(b => b.classList.toggle('ativa', b.dataset.view === v));
   if(v === 'envios') renderEnvios();
+  if(v === 'agenda') abrirAgenda();
   window.scrollTo(0,0);
 }
 $$('.aba').forEach(b => b.addEventListener('click', () => irPara(b.dataset.view)));
@@ -1213,32 +1638,59 @@ $('#formRef').addEventListener('submit', async e => {
   ocupado(btn);
   if(r.ok){
     fecharSheet('sheetRef');
-    abrirForm({id: r.id || id, evento: r.evento, inicio: r.inicio, fim: r.fim, feriado: !!r.feriado});
+    abrirForm({pre: {id: r.id || id, evento: r.evento, inicio: r.inicio, fim: r.fim, feriado: !!r.feriado}});
   } else if(r.codigo !== 'SESSAO') erro.textContent = r.erro || 'ID não encontrado.';
 });
 
 /* ============================================================================
-   FORMULÁRIO NOVA PAGA
+   FORMULÁRIO: NOVA PAGA E EDIÇÃO
    ========================================================================== */
-const form = {tipos:new Set(), especial:'nao', fimEditado:false, referencia:null, tentou:false};
+const form = {tipos:new Set(), especial:'nao', fimEditado:false, referencia:null, tentou:false, backdropQtd:1, editando:null};
 
-function abrirForm(pre){
-  form.tipos = new Set(); form.especial = 'nao'; form.fimEditado = false; form.referencia = null; form.tentou = false;
+const valorCampo = v => (Number(v) || 0).toFixed(2).replace('.', ',');
+
+// opc.pre = dados de uma referência; opc.editar = paga que vai ser editada
+function abrirForm(opc = {}){
+  const pre = opc.pre || null, pg = opc.editar || null;
+  Object.assign(form, {tipos:new Set(), especial:'nao', fimEditado:false, referencia:null, tentou:false, backdropQtd:1, editando:null});
   $('#fEvento').value = ''; $('#fObs').value = '';
   $('#fRessOn').checked = false; $('#fRessValor').value = ''; $('#fCustomValor').value = '';
   $('#fIniData').value = fmtData(new Date()); $('#fIniHora').value = '';
   copiarFim();
-  if(pre){
-    const i = deLocalISO(pre.inicio), f = deLocalISO(pre.fim);
-    $('#fEvento').value = pre.evento || '';
+
+  const preencherDatas = (ini, fim) => {
+    const i = deLocalISO(ini), f = deLocalISO(fim);
     if(i){ $('#fIniData').value = fmtData(i); $('#fIniHora').value = fmtHora(i); }
     if(f){ $('#fFimData').value = fmtData(f); $('#fFimHora').value = fmtHora(f); form.fimEditado = true; }
+  };
+  if(pre){
+    $('#fEvento').value = pre.evento || '';
+    preencherDatas(pre.inicio, pre.fim);
     if(pre.feriado) form.especial = 'feriado';
     form.referencia = pre.id;
   }
-  $('#tPaga').textContent = pre ? 'Nova paga por referência' : 'Nova paga';
+  if(pg){
+    $('#fEvento').value = pg.evento;
+    preencherDatas(pg.inicio, pg.fim);
+    form.tipos = new Set(pg.tipos);
+    form.backdropQtd = pg.backdropQtd || 1;
+    $('#fObs').value = pg.obs || '';
+    if(pg.ressarcimento.ativo){ $('#fRessOn').checked = true; $('#fRessValor').value = valorCampo(pg.ressarcimento.valor); }
+    form.especial = pg.especial.tipo;
+    if(pg.especial.tipo === 'custom') $('#fCustomValor').value = valorCampo(pg.especial.valor);
+    form.editando = {id: pg.id, versao: pg.editadoEm || pg.registradoEm, registradoEm: pg.registradoEm, mesOriginal: pg.inicio.slice(0,7)};
+  }
+
+  $('#tPaga').textContent = pg ? `Editar paga ${pg.id}` : pre ? 'Nova paga por referência' : 'Nova paga';
+  $('#btnSalvar').textContent = pg ? 'Salvar alterações' : 'Salvar paga';
   $('#refChip').classList.toggle('hidden', !form.referencia);
   $('#refChipId').textContent = form.referencia || '';
+  $('#editInfo').classList.toggle('hidden', !pg);
+  if(pg){
+    $('#editInfo').innerHTML = `Registrada em <b>${fmtDataHora(pg.registradoEm)}</b>`
+      + (pg.editadoEm ? `, editada em <b>${fmtDataHora(pg.editadoEm)}</b>` : '')
+      + (pg.referencia ? `. Criada a partir de <b>${esc(pg.referencia)}</b>` : '') + '.';
+  }
   sincronizarControles();
   atualizarFimInfo();
   mostrarErros([]);
@@ -1253,6 +1705,11 @@ function sincronizarControles(){
   $$('#segEspecial button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.esp === form.especial)));
   $('#customBox').classList.toggle('hidden', form.especial !== 'custom');
   $('#ressBox').classList.toggle('hidden', !$('#fRessOn').checked);
+  const temBd = form.tipos.has('backdrop');
+  $('#backdropBox').classList.toggle('hidden', !temBd);
+  $('#bdQtd').textContent = form.backdropQtd;
+  $('#bdMenos').disabled = form.backdropQtd <= 1;
+  $('#bdMais').disabled = form.backdropQtd >= REGRAS.maxBackdrop;
   $('#espNota').textContent = form.especial === 'feriado'
     ? 'Feriado: paga base de R$ 280, e montagem vale com qualquer duração.'
     : form.especial === 'custom'
@@ -1312,9 +1769,12 @@ $('#btnCopiarIni').addEventListener('click', () => { copiarFim(); form.fimEditad
 
 $$('#chipsTipo button').forEach(b => b.addEventListener('click', () => {
   const t = b.dataset.tipo;
-  form.tipos.has(t) ? form.tipos.delete(t) : form.tipos.add(t);
+  if(form.tipos.has(t)) form.tipos.delete(t);
+  else { form.tipos.add(t); if(t === 'backdrop') form.backdropQtd = 1; }
   sincronizarControles(); recalcular();
 }));
+$('#bdMenos').addEventListener('click', () => { form.backdropQtd = Math.max(1, form.backdropQtd - 1); sincronizarControles(); recalcular(); });
+$('#bdMais').addEventListener('click', () => { form.backdropQtd = Math.min(REGRAS.maxBackdrop, form.backdropQtd + 1); sincronizarControles(); recalcular(); });
 $$('#segEspecial button').forEach(b => b.addEventListener('click', () => {
   form.especial = b.dataset.esp;
   sincronizarControles(); recalcular();
@@ -1333,6 +1793,7 @@ function lerForm(){
   const inicio = (di && hi) ? new Date(di.y, di.m-1, di.d, hi.h, hi.m) : null;
   const fim = (df && hf) ? new Date(df.y, df.m-1, df.d, hf.h, hf.m) : null;
   const tipos = ORDEM_TIPOS.filter(t => form.tipos.has(t));
+  const backdropQtd = tipos.includes('backdrop') ? form.backdropQtd : 0;
   const ressOn = $('#fRessOn').checked;
   const ressValor = ressOn ? parseMoeda($('#fRessValor').value) : 0;
   const esp = form.especial;
@@ -1349,9 +1810,9 @@ function lerForm(){
   if(esp === 'custom' && !(custom > 0)) err('pCustomValor', 'Informe o valor da paga customizada.');
 
   const calc = (inicio && fim && fim > inicio && tipos.length)
-    ? calcularPaga({inicio, fim, tipos, especial:esp, valorCustom:custom, ressarcimento:ressValor||0})
+    ? calcularPaga({inicio, fim, tipos, especial:esp, valorCustom:custom, ressarcimento:ressValor||0, backdropQtd})
     : null;
-  return {evento, inicio, fim, tipos, ressOn, ressValor, esp, custom, calc, erros};
+  return {evento, inicio, fim, tipos, backdropQtd, ressOn, ressValor, esp, custom, calc, erros};
 }
 
 function recalcular(){
@@ -1368,6 +1829,20 @@ function recalcular(){
     const msg = (f.inicio && f.fim) ? (+f.fim === +f.inicio ? 'Defina o horário de fim.' : 'O fim está antes do início.') : 'Preencha início e fim.';
     oH.innerHTML = `<div><div class="horas-rot">Total de horas</div><div class="horas-num">—</div></div><div class="horas-ad">${msg}</div>`;
   }
+
+  // Aviso de retroativa: conta a partir de hoje (nova) ou da data de registro original (edição).
+  const aviso = $('#avisoRetro');
+  if(f.fim && (!f.inicio || f.fim > f.inicio)){
+    const ref = form.editando ? new Date(form.editando.registradoEm) : new Date();
+    const r = previaRetroativa(f.fim, ref);
+    aviso.classList.toggle('hidden', !r.sim);
+    if(r.sim){
+      aviso.innerHTML = form.editando
+        ? `Esta paga fica marcada como <b>retroativa</b>: ela foi registrada ${r.dias} dias úteis depois do fim do evento, e o prazo é de ${REGRAS.prazoRetroativa}.`
+        : `Esta paga vai ser marcada como <b>retroativa</b>: o evento terminou há ${r.dias} dias úteis, e o prazo é de ${REGRAS.prazoRetroativa}.`;
+    }
+  } else aviso.classList.add('hidden');
+
   if(f.calc){
     $('#oCalculo').innerHTML = '<h3>Como a paga foi calculada</h3>' + htmlCalculo(f.calc, f.esp);
     $('#oTotal').textContent = brl(f.calc.total);
@@ -1390,8 +1865,7 @@ $('#btnSalvar').addEventListener('click', async () => {
   form.tentou = true;
   const f = recalcular();
   if(f.erros.length){
-    const alvo = $('#'+f.erros[0].campo);
-    alvo.scrollIntoView({block:'center', behavior:'smooth'});
+    $('#'+f.erros[0].campo).scrollIntoView({block:'center', behavior:'smooth'});
     return;
   }
   const paga = {
@@ -1399,21 +1873,35 @@ $('#btnSalvar').addEventListener('click', async () => {
     inicio: paraLocalISO(f.inicio),
     fim: paraLocalISO(f.fim),
     tipos: f.tipos,
+    backdropQtd: f.backdropQtd,
     obs: $('#fObs').value.trim(),
     ressarcimento: {ativo: f.ressOn, valor: f.ressOn ? f.ressValor : 0},
     especial: {tipo: f.esp, valor: f.esp === 'custom' ? f.custom : null},
-    referencia: form.referencia,
     totalMostrado: f.calc.total   // o que a tela mostrou; o servidor recalcula e pode comparar
   };
+  const ed = form.editando;
+  if(!ed) paga.referencia = form.referencia;
+
   const btn = $('#btnSalvar'); ocupado(btn, 'Salvando…');
-  const r = await api('adicionar', {paga});
+  const r = ed ? await api('editar', {id: ed.id, versao: ed.versao, paga}) : await api('adicionar', {paga});
   ocupado(btn);
+
   if(r.ok){
-    PAGAS.push(r.paga);
-    if(!EMPRESAS.some(e => norm(e) === norm(r.paga.evento))) EMPRESAS.push(r.paga.evento);
+    const nova = r.paga, mesNovo = nova.inicio.slice(0,7);
+    if(ed && PAGAS_MES[ed.mesOriginal]) PAGAS_MES[ed.mesOriginal] = PAGAS_MES[ed.mesOriginal].filter(x => x.id !== nova.id);
+    (PAGAS_MES[mesNovo] = PAGAS_MES[mesNovo] || []).push(nova);
+    aplicarResumos(r.meses || []);
+    if(!EMPRESAS.some(e => norm(e) === norm(nova.evento))) EMPRESAS.push(nova.evento);
+    invalidarAgenda(ed ? [ed.mesOriginal, mesNovo] : [mesNovo]);
+    ABERTOS.add(mesNovo);
+    if(!PAGAS_MES[mesNovo]) buscarMes(mesNovo);   // a lista local estava incompleta: busca do servidor
     renderPagas();
     fecharSheet('sheetPaga');
-    toast(`Paga salva. ID ${r.paga.id}`);
+    const retro = nova.retroativa && nova.retroativa.sim ? ' Marcada como retroativa.' : '';
+    toast(ed ? `Alterações salvas.${retro}` : `Paga salva. ID ${nova.id}.${retro}`);
+  } else if(r.codigo === 'CONFLITO'){
+    $('#fErro').textContent = r.erro;
+    buscarMes(ed.mesOriginal);
   } else if(r.codigo !== 'SESSAO'){
     $('#fErro').textContent = r.erro || 'Não foi possível salvar. Tente de novo.';
   }
@@ -1558,22 +2046,275 @@ $('#relOk').addEventListener('click', () => {
 $$('[data-rel]').forEach(b => b.addEventListener('click', () => abrirRel(b.dataset.rel)));
 
 /* ============================================================================
+   AGENDA DO ADM
+   Mês → dia → evento. Os dados de outros técnicos ficam só na memória.
+   ========================================================================== */
+const AG = {mes:null, dia:null, visao:'mes', dados:{}, carregando:new Set(), erro:{}};
+const CORES_AG = ['#3B6FC4','#C8641F','#2E8B72','#9255B5','#A9851F','#C24A68','#2A8FA3','#6A78D1'];
+const ALTURA_HORA = 48;
+
+const mesDeData = d => `${d.getFullYear()}-${p2(d.getMonth()+1)}`;
+function corEmpresa(nome){
+  let h = 0;
+  for(const ch of norm(nome)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return CORES_AG[h % CORES_AG.length];
+}
+function dataDeISO(s){ const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); }
+function dataLonga(diaISO){
+  const d = dataDeISO(diaISO);
+  return `${DIAS_LONGO[d.getDay()]}, ${d.getDate()} de ${MESES[d.getMonth()].toLowerCase()}`;
+}
+
+function invalidarAgenda(meses){ meses.forEach(m => delete AG.dados[m]); }
+
+function abrirAgenda(){
+  if(!AG.mes) AG.mes = mesDeData(new Date());
+  renderAgenda();
+  agCarregar(AG.mes);
+}
+
+async function agCarregar(mes, forcar){
+  if((!forcar && AG.dados[mes]) || AG.carregando.has(mes)) return;
+  AG.carregando.add(mes);
+  delete AG.erro[mes];
+  renderAgenda();
+  const r = await api('admMes', {mes});
+  AG.carregando.delete(mes);
+  if(!sessao) return;
+  if(r.ok) AG.dados[mes] = r.pagas || [];
+  else if(r.codigo === 'ADM'){
+    sessao.adm = false; guardarSessao(); atualizarAdmUI();
+    toast(r.erro, true);
+    return;
+  }
+  else if(r.codigo !== 'SESSAO') AG.erro[mes] = r.erro || 'Não foi possível carregar a agenda.';
+  renderAgenda();
+}
+
+// Agrupa as pagas por dia de início e, dentro do dia, por empresa.
+function agEventos(pagas){
+  const porDia = {};
+  (pagas || []).forEach(p => {
+    const dia = p.inicio.slice(0,10), k = norm(p.evento);
+    porDia[dia] = porDia[dia] || {};
+    const ev = porDia[dia][k] = porDia[dia][k] || {chave:k, empresa:p.evento, dia, pagas:[], ini:p.inicio, fim:p.fim, total:0};
+    ev.pagas.push(p);
+    if(p.inicio < ev.ini) ev.ini = p.inicio;
+    if(p.fim > ev.fim) ev.fim = p.fim;
+    ev.total = Math.round((ev.total + p.calculo.total) * 100) / 100;
+  });
+  const out = {};
+  for(const d in porDia) out[d] = Object.values(porDia[d]).sort((a,b) => a.ini.localeCompare(b.ini) || a.empresa.localeCompare(b.empresa));
+  return out;
+}
+
+function renderAgenda(){
+  if($('#vAgenda').classList.contains('hidden') || !AG.mes) return;
+  if(AG.visao === 'dia' && AG.dia) renderAgDia(); else renderAgMes();
+}
+
+function statusAgenda(mes){
+  if(AG.erro[mes]) return `<div class="mes-erro"><span>${esc(AG.erro[mes])}</span><button type="button" class="btn-texto" data-ag-recarregar>Tentar de novo</button></div>`;
+  return '';
+}
+
+function renderAgMes(){
+  const [y, m] = AG.mes.split('-').map(Number);
+  const pagas = AG.dados[AG.mes];
+  const eventos = agEventos(pagas);
+  const carregando = AG.carregando.has(AG.mes);
+  $('#agTitulo').textContent = `${MESES[m-1]} ${y}`;
+  $('#agVoltar').classList.add('hidden');
+
+  if(pagas){
+    const nEv = Object.values(eventos).reduce((s,l) => s + l.length, 0);
+    const total = pagas.reduce((s,p) => s + p.calculo.total, 0);
+    $('#agResumo').textContent = `${nEv} ${nEv === 1 ? 'evento' : 'eventos'}, ${pagas.length} ${pagas.length === 1 ? 'paga' : 'pagas'}, ${brl(total)} no mês${carregando ? ' (atualizando…)' : ''}`;
+  } else $('#agResumo').textContent = carregando ? 'Carregando o mês…' : '';
+
+  const primeiro = new Date(y, m-1, 1);
+  const inicioGrade = new Date(y, m-1, 1 - primeiro.getDay());
+  const nDias = new Date(y, m, 0).getDate();
+  const semanas = Math.ceil((primeiro.getDay() + nDias) / 7);
+  const hoje = dataISO(new Date());
+  const maxChips = window.innerWidth < 600 ? 2 : 3;
+
+  let h = '<div class="ag-sem">' + ['DOM','SEG','TER','QUA','QUI','SEX','SÁB'].map(d => `<span>${d}</span>`).join('') + '</div><div class="ag-grade">';
+  for(let i = 0; i < semanas * 7; i++){
+    const d = new Date(inicioGrade.getFullYear(), inicioGrade.getMonth(), inicioGrade.getDate() + i);
+    const iso = dataISO(d);
+    const fora = d.getMonth() !== m-1;
+    const evs = fora ? [] : (eventos[iso] || []);
+    const visiveis = evs.length > maxChips ? evs.slice(0, maxChips - 1) : evs;
+    const resto = evs.length - visiveis.length;
+    const rotulo = `${d.getDate()} de ${MESES[d.getMonth()]}${evs.length ? `, ${evs.length} ${evs.length === 1 ? 'evento' : 'eventos'}` : ''}`;
+    h += `<button type="button" class="ag-dia${fora ? ' fora' : ''}${iso === hoje ? ' hoje' : ''}" data-ag-dia="${iso}" aria-label="${rotulo}">
+      <span class="ag-num">${d.getDate()}</span>
+      ${visiveis.map(ev => `<span class="ag-chip" style="background:${corEmpresa(ev.empresa)}" data-ag-ev="${iso}|${esc(ev.chave)}">${esc(ev.empresa)}</span>`).join('')}
+      ${resto > 0 ? `<span class="ag-mais">+${resto}</span>` : ''}
+    </button>`;
+  }
+  h += '</div>';
+  $('#agCorpo').innerHTML = statusAgenda(AG.mes) + `<div class="ag-mes${carregando && !pagas ? ' ag-carregando' : ''}">${h}</div>`
+    + '<p class="ag-dica">Toque num dia para ver a programação. Toque num evento para ver os técnicos.</p>';
+}
+
+// Distribui eventos que se sobrepõem lado a lado, como no Google Agenda.
+function layoutDia(evs){
+  let grupo = [], colunas = [], fimGrupo = -1;
+  const fechar = () => { grupo.forEach(x => x.n = colunas.length); grupo = []; colunas = []; fimGrupo = -1; };
+  evs.forEach(ev => {
+    if(grupo.length && ev.s >= fimGrupo) fechar();
+    let c = colunas.findIndex(f => f <= ev.s);
+    if(c < 0){ c = colunas.length; colunas.push(ev.e); } else colunas[c] = ev.e;
+    ev.col = c;
+    grupo.push(ev);
+    fimGrupo = Math.max(fimGrupo, ev.e);
+  });
+  if(grupo.length) fechar();
+  return evs;
+}
+
+function renderAgDia(){
+  const mes = AG.dia.slice(0,7);
+  const pagas = AG.dados[mes];
+  const evs = (agEventos(pagas)[AG.dia] || []);
+  const carregando = AG.carregando.has(mes);
+  const dd = dataDeISO(AG.dia);
+  $('#agTitulo').textContent = `${DIAS[dd.getDay()]}, ${dd.getDate()} de ${MESES[dd.getMonth()].slice(0,3).toLowerCase()}.`;
+  $('#agVoltar').classList.remove('hidden');
+  if(pagas){
+    const total = evs.reduce((s,e) => s + e.total, 0);
+    $('#agResumo').textContent = evs.length ? `${evs.length} ${evs.length === 1 ? 'evento' : 'eventos'}, ${brl(total)}` : 'Nenhum evento neste dia.';
+  } else $('#agResumo').textContent = carregando ? 'Carregando…' : '';
+
+  const base = dataDeISO(AG.dia);
+  const minutos = iso => (deLocalISO(iso) - base) / 60000;
+  const blocos = layoutDia(evs.map(ev => {
+    const s = Math.max(0, minutos(ev.ini));
+    const e = Math.max(s + 30, minutos(ev.fim));
+    return {ev, s, e};
+  }));
+
+  let h = '<div class="ag-rolagem" id="agRolagem"><div class="ag-horas">';
+  for(let i = 0; i < 24; i++) h += `<div class="ag-hora"><span>${p2(i)}:00</span></div>`;
+  h += '<div class="ag-eventos">';
+  if(dataISO(new Date()) === AG.dia){
+    const agora = new Date(), min = agora.getHours() * 60 + agora.getMinutes();
+    h += `<div class="ag-agora" style="top:${min * ALTURA_HORA / 60}px"></div>`;
+  }
+  blocos.forEach(b => {
+    const top = b.s * ALTURA_HORA / 60;
+    const passa = b.e > 1440;
+    const alt = Math.max(24, (Math.min(b.e, 1440) - b.s) * ALTURA_HORA / 60 - 2);
+    const fimTxt = fmtHora(deLocalISO(b.ev.fim)) + (passa ? ' (dia seguinte)' : '');
+    const nTec = b.ev.pagas.length;
+    h += `<button type="button" class="ag-ev" data-ag-ev="${AG.dia}|${esc(b.ev.chave)}"
+      style="top:${top}px;height:${alt}px;left:calc(${b.col} * 100% / ${b.n});width:calc(100% / ${b.n} - 3px);background:${corEmpresa(b.ev.empresa)}">
+      <b>${esc(b.ev.empresa)}</b>
+      <span>${fmtHora(deLocalISO(b.ev.ini))} às ${fimTxt}</span>
+      <span>${nTec} ${nTec === 1 ? 'técnico' : 'técnicos'}, ${brl(b.ev.total)}</span>
+    </button>`;
+  });
+  h += '</div></div></div>';
+  $('#agCorpo').innerHTML = statusAgenda(mes) + h;
+
+  const rol = $('#agRolagem');
+  const primeiro = blocos.length ? blocos[0].s : 7 * 60;
+  rol.scrollTop = Math.max(0, (primeiro - 60) * ALTURA_HORA / 60);
+}
+
+function abrirEvento(dia, chave){
+  const ev = (agEventos(AG.dados[dia.slice(0,7)])[dia] || []).find(e => e.chave === chave);
+  if(!ev) return;
+  const passa = ev.fim.slice(0,10) !== dia;
+  $('#evCor').style.background = corEmpresa(ev.empresa);
+  $('#tEvento').textContent = ev.empresa;
+  $('#evSub').textContent = `${dataLonga(dia)}, ${fmtHora(deLocalISO(ev.ini))} às ${fmtHora(deLocalISO(ev.fim))}${passa ? ' do dia seguinte' : ''}`;
+  const tecnicos = [...ev.pagas].sort((a,b) => a.tecnico.localeCompare(b.tecnico, 'pt-BR'));
+  $('#evCorpo').innerHTML = `
+    <div class="ev-totais">
+      <div><span>Técnicos</span><strong>${tecnicos.length}</strong></div>
+      <div><span>Soma das pagas</span><strong>${brl(ev.total)}</strong></div>
+    </div>
+    ${tecnicos.map(p => {
+      const c = p.calculo;
+      return `<article class="tec${p.retroativa && p.retroativa.sim ? ' paga-retro' : ''}">
+        <div class="tec-topo"><h3>${esc(p.tecnico)}</h3><strong>${brl(c.total)}</strong></div>
+        <p class="tec-linha">${textoQuando(p)} <span class="paga-horas">${fmtHoras(c.horas)}</span></p>
+        <div class="chips">${chipsPaga(p, c)}</div>
+        <details class="paga-det"><summary>Como foi calculado</summary>
+          ${htmlDetalhes(p, c)}
+          <p class="det-meta">ID ${esc(p.id)}</p>
+        </details>
+      </article>`;
+    }).join('')}`;
+  abrirSheet('sheetEvento');
+  $('#sheetEvento .painel-corpo').scrollTop = 0;
+}
+
+function agMudarMes(delta){
+  const [y, m] = AG.mes.split('-').map(Number);
+  AG.mes = mesDeData(new Date(y, m-1 + delta, 1));
+  renderAgenda(); agCarregar(AG.mes);
+}
+function agMudarDia(delta){
+  const d = dataDeISO(AG.dia);
+  d.setDate(d.getDate() + delta);
+  AG.dia = dataISO(d);
+  AG.mes = AG.dia.slice(0,7);
+  renderAgenda(); agCarregar(AG.mes);
+}
+$('#agAnt').addEventListener('click', () => AG.visao === 'dia' ? agMudarDia(-1) : agMudarMes(-1));
+$('#agProx').addEventListener('click', () => AG.visao === 'dia' ? agMudarDia(1) : agMudarMes(1));
+$('#agHoje').addEventListener('click', () => {
+  const hoje = new Date();
+  AG.mes = mesDeData(hoje);
+  if(AG.visao === 'dia') AG.dia = dataISO(hoje);
+  renderAgenda(); agCarregar(AG.mes);
+});
+$('#agVoltar').addEventListener('click', () => { AG.visao = 'mes'; AG.mes = AG.dia.slice(0,7); renderAgenda(); });
+$('#agAtualizar').addEventListener('click', () => agCarregar(AG.visao === 'dia' ? AG.dia.slice(0,7) : AG.mes, true));
+$('#agCorpo').addEventListener('click', e => {
+  if(e.target.closest('[data-ag-recarregar]')){ agCarregar(AG.visao === 'dia' ? AG.dia.slice(0,7) : AG.mes, true); return; }
+  const ev = e.target.closest('[data-ag-ev]');
+  if(ev && (AG.visao === 'dia' || window.innerWidth >= 600)){
+    const [dia, chave] = ev.dataset.agEv.split('|');
+    abrirEvento(dia, chave);
+    return;
+  }
+  const dia = e.target.closest('[data-ag-dia]');
+  if(dia){
+    AG.dia = dia.dataset.agDia; AG.visao = 'dia'; AG.mes = AG.dia.slice(0,7);
+    renderAgenda(); agCarregar(AG.mes);
+    window.scrollTo(0,0);
+  }
+});
+window.addEventListener('resize', () => { if(AG.visao === 'mes') renderAgenda(); });
+
+/* ============================================================================
    INÍCIO
    ========================================================================== */
 async function boot(){
   if(!MOSTRAR_ENVIOS){ $('#abaEnvios').style.visibility = 'hidden'; }
   const salvo = store.get(CHAVE_SESSAO);
   if(salvo && salvo.token){
-    sessao = salvo;
-    entrarApp();                        // entra direto, sem pedir senha
-    const r = await api('sessao');      // confere se o token ainda vale
+    sessao = {token: salvo.token, nome: salvo.nome, adm: !!salvo.adm};
+    entrarApp();                        // entra direto, sem pedir senha, mostrando o que estiver salvo
+    const r = await api('sessao');      // confere se o token ainda vale e se é ADM
     if(!sessao) return;                 // token inválido: api() já voltou para o login
     if(r.ok){
-      if(r.nome && r.nome !== sessao.nome){ sessao.nome = r.nome; store.set(CHAVE_SESSAO, sessao); $('#uNome').textContent = r.nome; }
-      carregarDados();
+      const mudouNome = r.nome && r.nome !== sessao.nome;
+      sessao.nome = r.nome || sessao.nome;
+      sessao.adm = !!r.adm;
+      guardarSessao();
+      $('#uNome').textContent = sessao.nome;
+      if(mudouNome) carregarCache();
+      atualizarAdmUI();
+      sincronizar();
     } else {
-      $('#listaPagas').innerHTML = `<div class="vazio"><p>${esc(r.erro)}</p><button type="button" class="btn-sec" id="btnTentar">Tentar de novo</button></div>`;
-      $('#btnTentar').addEventListener('click', () => location.reload());
+      ERRO_SYNC = r.erro || 'Não foi possível falar com o servidor.';
+      renderPagas();
     }
   } else {
     mostrarLogin();
