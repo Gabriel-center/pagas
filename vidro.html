@@ -372,11 +372,16 @@ textarea.inp{height:auto;min-height:88px;padding:12px 14px;resize:vertical;line-
 .dock-in.so-mais{justify-content:flex-end}
 
 /* ---------- Folhas (painéis) ---------- */
-.sheet{position:fixed;inset:0;z-index:40;display:none;align-items:flex-end;justify-content:center}
-.sheet.aberto{display:flex}
+/* Folhas fechadas ficam montadas e invisíveis (não display:none): assim estilo e layout já estão prontos
+   e abrir só precisa mostrar. Invisível = não pinta, não recebe toque, fica fora do teclado e do leitor de tela. */
+.sheet{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center;visibility:hidden;pointer-events:none;contain:layout style}
+.sheet.aberto{visibility:visible;pointer-events:auto}
 .sheet.sobre{z-index:45}
-.sheet::before{content:"";position:absolute;inset:0;background:var(--dim);opacity:var(--veu,1)}
-.painel{position:relative;width:100%;max-width:600px;max-height:calc(100dvh - env(safe-area-inset-top,0px) - 10px);border-radius:34px 34px 0 0;display:flex;flex-direction:column;overflow:hidden;color:var(--ink);will-change:transform}
+.sheet::before{content:"";position:absolute;inset:0;background:var(--dim);opacity:0;transition:opacity .22s ease-in}
+.sheet.aberto:not(.fechando)::before{opacity:1;transition:opacity .2s ease-out}
+/* Pintada uma vez, quase transparente e intocável, enquanto o navegador está ocioso: o primeiro toque já acha tudo desenhado. */
+.sheet.aquecendo{visibility:visible;opacity:.002;pointer-events:none}
+.painel{position:relative;width:100%;max-width:600px;max-height:calc(100dvh - env(safe-area-inset-top,0px) - 10px);border-radius:34px 34px 0 0;display:flex;flex-direction:column;overflow:hidden;color:var(--ink);}
 .painel.vidro-forte{box-shadow:inset 0 1px .5px var(--glass-hi),inset 0 0 0 .5px var(--glass-edge),0 -10px 40px -10px rgba(0,0,0,.35);-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--glass-strong)}
 .sheet.assentou .painel.vidro-forte{-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%)}
 .painel-alto{height:calc(100dvh - env(safe-area-inset-top,0px) - 10px)}
@@ -523,7 +528,7 @@ textarea.inp{height:auto;min-height:88px;padding:12px 14px;resize:vertical;line-
 .cal-grade{display:grid;grid-template-columns:repeat(7,1fr);gap:4px 2px;text-align:center;touch-action:pan-y}
 .cal-sem{font-size:12px;color:var(--ink-3);font-weight:600;padding:4px 0}
 .cal-sem.fds{color:var(--orange)}
-.cal-dia{height:44px;width:44px;margin:0 auto;border-radius:50%;font-size:18px;font-weight:500;font-variant-numeric:tabular-nums;transition:background-color .15s,scale .4s var(--mola-viva)}
+.cal-dia{width:100%;max-width:44px;aspect-ratio:1;height:auto;margin:0 auto;border-radius:50%;font-size:18px;font-weight:500;font-variant-numeric:tabular-nums;transition:background-color .15s,scale .4s var(--mola-viva)}
 .cal-dia:active{background:var(--fill);scale:.88;transition-duration:.1s}
 .cal-dia.fds{color:var(--orange)}
 .cal-dia.hoje{font-weight:700}
@@ -1662,6 +1667,7 @@ function renderPagas(){
     : '<p class="sincronizando"><span class="giro"></span>Conferindo com o servidor…</p>';
   el.innerHTML = aviso + htmlDestaque(MESES_RES[0]) + MESES_RES.map(htmlMes).join('');
   animarMeses(antes);
+  agendarAquecimento();
 }
 
 // Cartão do topo: o mês mais recente, com o total em destaque.
@@ -1881,6 +1887,7 @@ function fecharSheet(id, semAnim){
   const fim = () => {
     s.classList.remove('aberto', 'fechando', 'assentou');
     pararAnimSheet(s);
+    s.querySelectorAll('.painel-corpo').forEach(c => { if(c.scrollTop) c.scrollTop = 0; });
     if(!$$('.sheet.aberto').length) document.body.classList.remove('travado');
   };
   if(semAnim || reduzido()){ fim(); return; }
@@ -2032,7 +2039,6 @@ function abrirForm(opc = {}){
   fecharAc();
   recalcular();
   abrirSheet('sheetPaga');
-  $('#sheetPaga .painel-corpo').scrollTop = 0;
 }
 
 function sincronizarControles(){
@@ -2596,7 +2602,6 @@ function abrirEvento(dia, chave){
       </article>`;
     }).join('')}`;
   abrirSheet('sheetEvento');
-  $('#sheetEvento .painel-corpo').scrollTop = 0;
 }
 
 function agMudarMes(delta){
@@ -2746,10 +2751,6 @@ function pararAnimSheet(s){
   const p = s.querySelector('.painel');
   if(p) p.style.transform = '';
 }
-function veu(s, de, para, opc){
-  try{ return s.animate([{opacity:de}, {opacity:para}], Object.assign({pseudoElement:'::before', fill:'forwards'}, opc)); }
-  catch(e){ return null; }
-}
 function animarEntradaSheet(s){
   s.querySelectorAll('.seg').forEach(seg => atualizarSeg(seg, true));
   s.classList.remove('assentou');
@@ -2760,8 +2761,7 @@ function animarEntradaSheet(s){
           : telaPequena() ? [{transform:'translateY(100%)'}, {transform:'none'}]
           : [{opacity:0, transform:'translateY(16px) scale(.94)'}, {opacity:1, transform:'none'}];
   const ap = p.animate(k, alerta ? mola(300, .1) : telaPequena() ? mola(420, .05) : mola(360, .1));
-  s._anims = [ap, veu(s, 0, 1, {duration:200, easing:'ease-out'})].filter(Boolean);
-  s._anims.forEach(a => a.onfinish = () => { if(a.effect.pseudoElement) a.cancel(); });
+  s._anims = [ap];
   ap.onfinish = () => { if(s.classList.contains('aberto') && !s.classList.contains('fechando')) s.classList.add('assentou'); };
 }
 function animarSaidaSheet(s, fim){
@@ -2776,7 +2776,7 @@ function animarSaidaSheet(s, fim){
   p.style.transform = '';
   (s._anims || []).forEach(a => { a.onfinish = null; a.cancel(); });
   const a = p.animate(k, {duration: alerta ? 140 : 220, easing:'cubic-bezier(.4,0,.9,.6)', fill:'forwards'});
-  s._anims = [a, veu(s, 1, 0, {duration:220, easing:'ease-in'})].filter(Boolean);
+  s._anims = [a];
   a.onfinish = fim;
 }
 // Arrastar pelo topo da folha (celular): passou de um tanto ou foi rápido, fecha; senão volta com mola.
@@ -2812,8 +2812,20 @@ $$('.sheet').forEach(s => {
 });
 
 /* ---------- Controle segmentado: polegar que desliza ---------- */
+// Medir no meio de um toque obriga o navegador a montar a página antes da hora (e de novo depois).
+// Então os pedidos se juntam e são medidos uma vez só, logo antes de desenhar o próximo quadro.
+const _segFila = new Map();
+let _segQuadro = 0;
 function atualizarSeg(seg, semAnim){
   if(!seg) return;
+  _segFila.set(seg, (_segFila.get(seg) || false) || !!semAnim);
+  if(!_segQuadro) _segQuadro = requestAnimationFrame(() => {
+    _segQuadro = 0;
+    const fila = [..._segFila]; _segFila.clear();
+    fila.forEach(([s, sa]) => medirSeg(s, sa));
+  });
+}
+function medirSeg(seg, semAnim){
   let th = seg.querySelector('.polegar');
   const novo = !th;
   if(novo){ th = document.createElement('span'); th.className = 'polegar'; th.setAttribute('aria-hidden', 'true'); seg.prepend(th); }
@@ -2978,8 +2990,12 @@ let DET_ID = null;
 function abrirDetalhe(id){
   const p = acharPaga(id);
   if(!p){ toast('Esta paga não está carregada. Abra o mês de novo.', true); return; }
+  preencherDetalhe(p);
+  abrirSheet('sheetDet');
+}
+function preencherDetalhe(p){
   const c = p.calculo || calcularDePaga(p);
-  DET_ID = id;
+  DET_ID = p.id;
   $('#detCorpo').innerHTML = `
     <div class="det-hero">
       <h3>${esc(p.evento)}</h3>
@@ -2992,8 +3008,40 @@ function abrirDetalhe(id){
     <button type="button" class="btn btn-sec excluir-linha" id="detExcluir">${ICONE_LIXO}Excluir paga</button>`;
   $('#detCopiar').innerHTML = ICONE_COPIAR + `<span>${esc(p.id)}</span>`;
   $('#detCopiar').setAttribute('aria-label', `Copiar o ID ${p.id}`);
-  abrirSheet('sheetDet');
-  $('#detCorpo').scrollTop = 0;
+}
+
+/* ---------- Aquecimento em segundo plano ----------
+   O que é mais caro na primeira vez (montar o detalhe, o calendário, o relógio, o menu e as linhas de uma paga)
+   é feito uma vez, invisível, quando o navegador está ocioso. Na hora do toque, já está tudo em cache. */
+let AQUECIDO = false, AQUECIDO_DET = false;
+function pintarUmaVez(s){
+  if(!s || s.classList.contains('aberto')) return;
+  s.classList.add('aquecendo');
+  requestAnimationFrame(() => requestAnimationFrame(() => s.classList.remove('aquecendo')));
+}
+const ocioso = window.requestIdleCallback ? (f => requestIdleCallback(f, {timeout:1500})) : (f => setTimeout(f, 300));
+function agendarAquecimento(){
+  // O detalhe espera a primeira paga carregada (pode chegar depois do resto).
+  if(!AQUECIDO_DET && Object.values(PAGAS_MES).some(l => l && l.length)){
+    AQUECIDO_DET = true;
+    ocioso(() => { const p = Object.values(PAGAS_MES).flat()[0]; if(p && !$('#sheetDet').classList.contains('aberto')) preencherDetalhe(p); });
+  }
+  if(AQUECIDO) return;
+  AQUECIDO = true;
+  const passos = [
+    // Formulário de nova paga já preenchido como ficaria no toque do + (só não abre).
+    () => { if($('#sheetPaga').classList.contains('aberto')) return;
+            const abrir = abrirSheet; abrirSheet = () => {};
+            try{ abrirForm(); } finally { abrirSheet = abrir; } },
+    () => { if(!$('#sheetCal').classList.contains('aberto')){ const h = new Date(); cal.ano = h.getFullYear(); cal.mes = h.getMonth(); cal.sel = null; renderCal(); } },
+    () => { if(!$('#sheetRel').classList.contains('aberto')){ rel.h = 8; rel.m = 0; rel.modo = 'h'; renderRel(); } },
+    () => { const m = document.createElement('div'); m.className = 'menu vidro-forte'; m.style.cssText = 'visibility:hidden;left:-9999px;top:0';
+            m.innerHTML = '<div class="menu-cab"><b>a</b>b</div><hr><button>a</button>'; document.body.append(m); void m.offsetWidth; m.remove(); },
+    () => { [50, 200, 300, 360, 380, 420].forEach(d => [0, .05, .1, .12].forEach(b => mola(d, b))); },
+    ...['sheetPaga', 'sheetDet', 'sheetCal', 'sheetRel', 'sheetRef', 'sheetConf'].map(id => () => pintarUmaVez($('#' + id)))
+  ];
+  const proximo = () => { const f = passos.shift(); if(!f) return; try{ f(); }catch(e){} ocioso(proximo); };
+  ocioso(proximo);
 }
 $('#detCopiar').addEventListener('click', () => { if(DET_ID) copiar(DET_ID); });
 $('#detEditar').addEventListener('click', () => { const id = DET_ID; fecharSheet('sheetDet'); abrirEdicao(id); });
