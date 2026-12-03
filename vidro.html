@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0A1220" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#EEF1F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
 <meta name="color-scheme" content="dark light">
 <title>Pagas · Rental Tech</title>
 <script>
@@ -31,19 +31,21 @@
    ========================================================================== */
 :root{
   color-scheme:dark;
-  --canvas:#0A1220; --surface:#121E31; --surface-2:#1A2942; --surface-3:#22344F;
-  --fill:rgba(130,150,190,.14); --fill-2:rgba(130,150,190,.22);
-  --sep:rgba(255,255,255,.085);
-  --ink:#F3F6FB; --ink-2:rgba(226,234,247,.66); --ink-3:rgba(226,234,247,.42);
-  --accent:#F28A3E; --accent-ink:#1E0F03; --accent-text:#F7A465; --accent-tint:rgba(242,138,62,.16);
-  --red:#FF6E61; --red-tint:rgba(255,110,97,.15);
-  --green:#4CD38A; --yellow:#F3C552; --yellow-tint:rgba(243,197,82,.12);
-  --glass:rgba(26,38,60,.56); --glass-strong:rgba(20,31,50,.9);
-  --glass-hi:rgba(255,255,255,.2); --glass-lo:rgba(255,255,255,.05); --glass-edge:rgba(255,255,255,.1);
-  --glass-shadow:0 16px 38px -14px rgba(0,0,0,.75),0 2px 6px rgba(0,0,0,.22);
-  --lg-tint:rgba(24,36,58,.5); --lg-rim:rgba(255,255,255,.36); --lg-rim-2:rgba(255,255,255,.12); --lg-glow:rgba(255,255,255,.05);
-  --dim:rgba(2,6,14,.52);
-  --sombra-cartao:0 1px 0 rgba(255,255,255,.035) inset;
+  /* Cores de sistema (iOS), modo escuro */
+  --canvas:#000000; --surface:#1C1C1E; --surface-2:#2C2C2E; --surface-3:#3A3A3C;
+  --fill:rgba(118,118,128,.24); --fill-2:rgba(118,118,128,.36);
+  --sep:rgba(84,84,88,.6);
+  --ink:#FFFFFF; --ink-2:rgba(235,235,245,.6); --ink-3:rgba(235,235,245,.3);
+  --accent:#0A84FF; --accent-ink:#FFFFFF; --accent-text:#0A84FF; --accent-tint:rgba(10,132,255,.2);
+  --orange:#FF9F0A; --orange-tint:rgba(255,159,10,.18);
+  --red:#FF453A; --red-tint:rgba(255,69,58,.18);
+  --green:#30D158; --yellow:#FFD60A; --yellow-tint:rgba(255,214,10,.14);
+  --glass:rgba(30,30,32,.56); --glass-strong:rgba(28,28,30,.9);
+  --glass-hi:rgba(255,255,255,.18); --glass-lo:rgba(255,255,255,.04); --glass-edge:rgba(255,255,255,.1);
+  --glass-shadow:0 16px 38px -14px rgba(0,0,0,.8),0 2px 6px rgba(0,0,0,.3);
+  --lg-tint:rgba(36,36,40,.5); --lg-rim:rgba(255,255,255,.34); --lg-rim-2:rgba(255,255,255,.12); --lg-glow:rgba(255,255,255,.04);
+  --dim:rgba(0,0,0,.5);
+  --sombra-cartao:none;
   --fonte:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --fonte-t:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI Variable Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
@@ -61,19 +63,21 @@ html.mola-ok{
 @media (prefers-color-scheme: light){
   :root{
     color-scheme:light;
-    --canvas:#EEF1F6; --surface:#FFFFFF; --surface-2:#F3F5F9; --surface-3:#E9EDF3;
-    --fill:rgba(110,122,148,.12); --fill-2:rgba(110,122,148,.2);
-    --sep:rgba(15,25,45,.1);
-    --ink:#0B1424; --ink-2:rgba(11,20,36,.6); --ink-3:rgba(11,20,36,.4);
-    --accent:#EE7A2B; --accent-ink:#1E0F03; --accent-text:#C4560B; --accent-tint:rgba(238,122,43,.13);
-    --red:#E0453A; --red-tint:rgba(224,69,58,.1);
-    --green:#1F9A5B; --yellow:#9A6B00; --yellow-tint:rgba(214,160,20,.13);
-    --glass:rgba(255,255,255,.6); --glass-strong:rgba(250,251,253,.9);
-    --glass-hi:rgba(255,255,255,.95); --glass-lo:rgba(255,255,255,.4); --glass-edge:rgba(0,0,0,.07);
-    --glass-shadow:0 14px 34px -12px rgba(20,30,60,.24),0 2px 6px rgba(20,30,60,.06);
-    --lg-tint:rgba(255,255,255,.3); --lg-rim:rgba(255,255,255,.92); --lg-rim-2:rgba(255,255,255,.5); --lg-glow:rgba(255,255,255,.3);
-    --dim:rgba(10,18,32,.26);
-    --sombra-cartao:0 1px 2px rgba(15,25,45,.05);
+    /* Cores de sistema (iOS), modo claro */
+    --canvas:#F2F2F7; --surface:#FFFFFF; --surface-2:#FFFFFF; --surface-3:#FFFFFF;
+    --fill:rgba(118,118,128,.12); --fill-2:rgba(118,118,128,.2);
+    --sep:rgba(60,60,67,.22);
+    --ink:#000000; --ink-2:rgba(60,60,67,.6); --ink-3:rgba(60,60,67,.3);
+    --accent:#007AFF; --accent-ink:#FFFFFF; --accent-text:#007AFF; --accent-tint:rgba(0,122,255,.12);
+    --orange:#FF9500; --orange-tint:rgba(255,149,0,.14);
+    --red:#FF3B30; --red-tint:rgba(255,59,48,.1);
+    --green:#34C759; --yellow:#B26A00; --yellow-tint:rgba(255,204,0,.16);
+    --glass:rgba(255,255,255,.62); --glass-strong:rgba(249,249,251,.9);
+    --glass-hi:rgba(255,255,255,.95); --glass-lo:rgba(255,255,255,.4); --glass-edge:rgba(0,0,0,.06);
+    --glass-shadow:0 12px 32px -10px rgba(0,0,0,.18),0 2px 6px rgba(0,0,0,.05);
+    --lg-tint:rgba(255,255,255,.34); --lg-rim:rgba(255,255,255,.92); --lg-rim-2:rgba(255,255,255,.5); --lg-glow:rgba(255,255,255,.3);
+    --dim:rgba(0,0,0,.22);
+    --sombra-cartao:none;
   }
 }
 
@@ -95,19 +99,8 @@ svg{flex-shrink:0}
 input:focus-visible,textarea:focus-visible{outline:none}
 .num{font-variant-numeric:tabular-nums}
 
-/* Fundo: luz laranja e azul, parada (não repinta ao rolar). Dá ao vidro o que refratar. */
-.fundo{position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:
-    radial-gradient(70% 45% at 92% -6%, rgba(242,138,62,.2), transparent 70%),
-    radial-gradient(60% 45% at -8% 104%, rgba(64,118,214,.22), transparent 70%),
-    radial-gradient(45% 30% at 8% 18%, rgba(98,110,214,.1), transparent 70%),
-    var(--canvas)}
-@media (prefers-color-scheme: light){
-  .fundo{background:
-    radial-gradient(70% 45% at 92% -6%, rgba(242,138,62,.16), transparent 70%),
-    radial-gradient(60% 45% at -8% 104%, rgba(64,118,214,.14), transparent 70%),
-    var(--canvas)}
-}
+/* Fundo liso, como os apps do sistema. */
+.fundo{position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--canvas)}
 
 /* ---------- Vidro ---------- */
 .lg{
@@ -140,7 +133,7 @@ html.lg-on .lg{
 .btn:active:not(:disabled){scale:.95;transition-duration:.12s;transition-timing-function:ease-out}
 .btn:disabled{opacity:.55;cursor:default}
 .btn svg{width:20px;height:20px}
-.btn-primario{background:var(--accent);color:var(--accent-ink);box-shadow:inset 0 1px .5px rgba(255,255,255,.45),inset 0 0 0 .5px rgba(255,255,255,.18),0 8px 22px -10px rgba(242,138,62,.8)}
+.btn-primario{background:var(--accent);color:var(--accent-ink);box-shadow:inset 0 1px .5px rgba(255,255,255,.3)}
 .btn-sec{background:var(--fill);color:var(--ink)}
 .btn-perigo{background:var(--red);color:#fff;box-shadow:inset 0 1px .5px rgba(255,255,255,.35)}
 .btn-texto{color:var(--accent-text);font-weight:600;font-size:16px;padding:8px 10px;border-radius:999px;transition:background-color .2s,scale .4s var(--mola-viva)}
@@ -173,14 +166,14 @@ textarea.inp{height:auto;min-height:88px;padding:12px 14px;resize:vertical;line-
 .seg{position:relative;isolation:isolate;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--fill);border-radius:999px;padding:3px;gap:0}
 .seg button{position:relative;height:38px;border-radius:999px;color:var(--ink-2);font-weight:600;font-size:15px;transition:color .2s}
 .seg button[aria-pressed="true"]{color:var(--ink)}
-.seg .polegar{position:absolute;z-index:-1;left:0;top:3px;bottom:3px;width:0;border-radius:999px;background:var(--surface-3);
+.seg .polegar{position:absolute;z-index:-1;left:0;top:3px;bottom:3px;width:0;border-radius:999px;background:#636366;
   box-shadow:0 3px 10px rgba(0,0,0,.14),inset 0 1px .5px var(--glass-hi),inset 0 0 0 .5px var(--glass-edge);
   transition:transform .46s var(--mola),width .3s var(--assenta),background-color .25s;pointer-events:none}
 @media (prefers-color-scheme: light){.seg .polegar{background:#fff}}
 .seg.sem-anim .polegar{transition:none}
-#segEspecial button[aria-pressed="true"]:not([data-esp="nao"]){color:var(--accent-text)}
-#segEspecial.destaque .polegar{background:color-mix(in srgb, var(--accent) 24%, var(--surface-3))}
-@media (prefers-color-scheme: light){#segEspecial.destaque .polegar{background:color-mix(in srgb, var(--accent) 16%, #fff)}}
+#segEspecial button[aria-pressed="true"]:not([data-esp="nao"]){color:var(--ink)}
+#segEspecial.destaque .polegar{background:color-mix(in srgb, var(--orange) 55%, #636366)}
+@media (prefers-color-scheme: light){#segEspecial.destaque .polegar{background:color-mix(in srgb, var(--orange) 22%, #fff)}}
 
 /* Interruptor */
 .switch{position:relative;width:51px;height:31px;flex-shrink:0}
@@ -273,14 +266,14 @@ textarea.inp{height:auto;min-height:88px;padding:12px 14px;resize:vertical;line-
 .paga-evento{display:flex;align-items:center;gap:8px;min-width:0;font-size:17px;font-weight:600;line-height:1.25}
 .paga-evento .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ponto{width:8px;height:8px;border-radius:50%;background:var(--ink-3);flex-shrink:0}
-.paga-destaque .ponto{background:var(--accent)}
+.paga-destaque .ponto{background:var(--orange)}
 .paga-retro .ponto{background:var(--red)}
 .paga-total{font-weight:600;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .paga-quando{display:block;color:var(--ink-2);font-size:14px;margin:3px 0 0 16px;font-variant-numeric:tabular-nums}
 .paga-horas{color:var(--ink);font-weight:600;white-space:nowrap}
 .chips{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 0 16px}
 .chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--fill);color:var(--ink-2);line-height:1.35}
-.chip-dia{background:var(--accent-tint);color:var(--accent-text)}
+.chip-dia{background:var(--orange-tint);color:var(--orange)}
 .chip-retro{background:var(--red-tint);color:var(--red)}
 
 .vazio{text-align:center;color:var(--ink-2);padding:56px 16px;display:flex;flex-direction:column;gap:10px;align-items:center;font-size:16px}
@@ -337,7 +330,7 @@ textarea.inp{height:auto;min-height:88px;padding:12px 14px;resize:vertical;line-
 .aba.ativa{color:var(--accent-text)}
 .mais{pointer-events:auto;position:relative;width:var(--dock-h);height:var(--dock-h);border-radius:50%;flex-shrink:0;display:grid;place-items:center;color:var(--accent-ink);
   background:color-mix(in srgb,var(--accent) 92%,transparent)!important;
-  box-shadow:inset 1.5px 1.5px 1px -1px rgba(255,255,255,.7),inset -1.5px -1.5px 1px -1px rgba(255,255,255,.3),inset 0 0 14px rgba(255,255,255,.18),0 14px 30px -12px rgba(242,138,62,.75)!important;
+  box-shadow:inset 1.5px 1.5px 1px -1px rgba(255,255,255,.7),inset -1.5px -1.5px 1px -1px rgba(255,255,255,.3),inset 0 0 14px rgba(255,255,255,.16),var(--glass-shadow)!important;
   -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
   transition:scale .5s var(--mola-viva),filter .25s}
 .mais>svg.cruz{width:28px;height:28px;transition:rotate .5s var(--mola)}
@@ -379,7 +372,7 @@ textarea.inp{height:auto;min-height:88px;padding:12px 14px;resize:vertical;line-
 
 /* Dentro das folhas, os grupos ficam um tom acima do vidro (no claro, brancos sobre o cinza). */
 .painel{--grupo-bg:var(--surface-2)}
-@media (prefers-color-scheme: light){.painel{--grupo-bg:#fff} .painel.vidro-forte{background:rgba(240,242,247,.92)}}
+@media (prefers-color-scheme: light){.painel{--grupo-bg:#fff} .painel.vidro-forte{background:rgba(242,242,247,.94)}}
 .painel .grupo,.painel .chips-sel button:not([aria-pressed="true"]),.painel .ev-totais div,.painel .tec,.painel .btn-sec{background:var(--grupo-bg)}
 .solta{background:var(--grupo-bg,var(--surface));box-shadow:var(--sombra-cartao)}
 .inp.solta:focus{background:var(--grupo-bg,var(--surface));box-shadow:var(--sombra-cartao),0 0 0 3.5px var(--accent-tint)}
@@ -459,7 +452,7 @@ textarea.inp{height:auto;min-height:88px;padding:12px 14px;resize:vertical;line-
 .calc-vazio{font-size:15px;color:var(--ink-3);padding:14px 16px}
 .rodape-form{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .total-rot{display:block;font-size:13px;color:var(--ink-2);font-weight:600}
-#oTotal{display:block;font:700 30px/1.05 var(--fonte-t);color:var(--accent-text);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.02em}
+#oTotal{display:block;font:700 30px/1.05 var(--fonte-t);color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.02em}
 #oTotal.pulou{animation:pulo .45s var(--mola-viva)}
 @keyframes pulo{35%{scale:1.06}}
 #fErro{margin-bottom:10px;padding:0 4px}
@@ -499,11 +492,12 @@ textarea.inp{height:auto;min-height:88px;padding:12px 14px;resize:vertical;line-
 .cal-nav svg{width:22px;height:22px}
 .cal-grade{display:grid;grid-template-columns:repeat(7,1fr);gap:4px 2px;text-align:center;touch-action:pan-y}
 .cal-sem{font-size:12px;color:var(--ink-3);font-weight:600;padding:4px 0}
-.cal-sem.fds{color:var(--accent-text)}
+.cal-sem.fds{color:var(--orange)}
 .cal-dia{height:44px;width:44px;margin:0 auto;border-radius:50%;font-size:18px;font-weight:500;font-variant-numeric:tabular-nums;transition:background-color .15s,scale .4s var(--mola-viva)}
 .cal-dia:active{background:var(--fill);scale:.88;transition-duration:.1s}
-.cal-dia.fds{color:var(--accent-text)}
+.cal-dia.fds{color:var(--orange)}
 .cal-dia.hoje{color:var(--accent-text);font-weight:700}
+.cal-dia.fds.hoje{color:var(--accent-text)}
 .cal-dia.sel{background:var(--accent);color:var(--accent-ink);font-weight:700}
 .cal-legenda{font-size:13px;color:var(--ink-3);margin-top:14px;text-align:center}
 
@@ -548,8 +542,10 @@ body.travado .toast{bottom:calc(env(safe-area-inset-bottom,0px) + 110px)}
 .ag-dia.fora{background:color-mix(in srgb,var(--fill) 40%,transparent)}
 .ag-dia.fora .ag-num{color:var(--ink-3);opacity:.7}
 .ag-num{align-self:center;font-size:13px;font-weight:600;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:var(--ink);margin-bottom:1px;font-variant-numeric:tabular-nums;flex-shrink:0}
-.ag-dia.hoje .ag-num{background:var(--accent);color:var(--accent-ink)}
-.ag-chip{display:block;font-size:10.5px;font-weight:600;line-height:17px;padding:0 5px;border-radius:6px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ag-dia.hoje .ag-num{background:var(--red);color:#fff}
+.ag-chip{display:block;font-size:10.5px;font-weight:600;line-height:17px;padding:0 5px;border-radius:5px;background:color-mix(in srgb,var(--c) 24%,transparent);color:var(--cor-txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ag-chip,.ag-ev{--cor-txt:color-mix(in srgb,var(--c) 70%,#fff)}
+@media (prefers-color-scheme: light){.ag-chip,.ag-ev{--cor-txt:color-mix(in srgb,var(--c) 72%,#000)}}
 .ag-mais{font-size:11px;color:var(--ink-2);padding:0 4px;font-weight:700}
 .ag-dica{font-size:13px;color:var(--ink-3);margin:12px 4px 0}
 @media (min-width:600px){.ag-dia{min-height:108px;padding:5px}.ag-chip{font-size:12px;line-height:20px;padding:0 7px}.ag-chip:hover{filter:brightness(1.12)}}
@@ -559,7 +555,7 @@ body.travado .toast{bottom:calc(env(safe-area-inset-bottom,0px) + 110px)}
 .ag-hora:first-child{border-top:0}
 .ag-hora span{position:absolute;left:10px;top:4px;font-size:11px;color:var(--ink-3);font-variant-numeric:tabular-nums}
 .ag-eventos{position:absolute;top:0;bottom:0;left:56px;right:8px}
-.ag-ev{position:absolute;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;border-radius:10px;padding:4px 8px;color:#fff;text-align:left;overflow:hidden;font-size:12px;line-height:1.3;box-shadow:inset 0 1px .5px rgba(255,255,255,.3),0 0 0 1px var(--surface);transition:filter .15s,scale .4s var(--mola-viva)}
+.ag-ev{position:absolute;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;border-radius:6px;padding:4px 8px 4px 10px;color:var(--cor-txt);text-align:left;overflow:hidden;font-size:12px;line-height:1.3;background:color-mix(in srgb,var(--c) 24%,var(--surface));box-shadow:inset 3px 0 0 var(--c),0 0 0 1px var(--surface);transition:filter .15s,scale .4s var(--mola-viva)}
 .ag-ev:active{filter:brightness(1.12);scale:.98;transition-duration:.1s}
 .ag-ev b{display:block;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ag-ev span{display:block;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -2358,7 +2354,7 @@ $$('[data-rel]').forEach(b => b.addEventListener('click', () => abrirRel(b.datas
    Mês → dia → evento. Os dados de outros técnicos ficam só na memória.
    ========================================================================== */
 const AG = {mes:null, dia:null, visao:'mes', dados:{}, carregando:new Set(), erro:{}};
-const CORES_AG = ['#3B6FC4','#C8641F','#2E8B72','#9255B5','#A9851F','#C24A68','#2A8FA3','#6A78D1'];
+const CORES_AG = ['#0A84FF','#FF9F0A','#30D158','#BF5AF2','#FF375F','#40C8E0','#5E5CE6','#AC8E68'];   // cores do Calendário
 const ALTURA_HORA = 48;
 
 const mesDeData = d => `${d.getFullYear()}-${p2(d.getMonth()+1)}`;
@@ -2459,7 +2455,7 @@ function renderAgMes(){
     const rotulo = `${d.getDate()} de ${MESES[d.getMonth()]}${evs.length ? `, ${evs.length} ${evs.length === 1 ? 'evento' : 'eventos'}` : ''}`;
     h += `<button type="button" class="ag-dia${fora ? ' fora' : ''}${iso === hoje ? ' hoje' : ''}" data-ag-dia="${iso}" aria-label="${rotulo}">
       <span class="ag-num">${d.getDate()}</span>
-      ${visiveis.map(ev => `<span class="ag-chip" style="background:${corEmpresa(ev.empresa)}" data-ag-ev="${iso}|${esc(ev.chave)}">${esc(ev.empresa)}</span>`).join('')}
+      ${visiveis.map(ev => `<span class="ag-chip" style="--c:${corEmpresa(ev.empresa)}" data-ag-ev="${iso}|${esc(ev.chave)}">${esc(ev.empresa)}</span>`).join('')}
       ${resto > 0 ? `<span class="ag-mais">+${resto}</span>` : ''}
     </button>`;
   }
@@ -2519,7 +2515,7 @@ function renderAgDia(){
     const fimTxt = fmtHora(deLocalISO(b.ev.fim)) + (passa ? ' (dia seguinte)' : '');
     const nTec = b.ev.pagas.length;
     h += `<button type="button" class="ag-ev" data-ag-ev="${AG.dia}|${esc(b.ev.chave)}"
-      style="top:${top}px;height:${alt}px;left:calc(${b.col} * 100% / ${b.n});width:calc(100% / ${b.n} - 3px);background:${corEmpresa(b.ev.empresa)}">
+      style="top:${top}px;height:${alt}px;left:calc(${b.col} * 100% / ${b.n});width:calc(100% / ${b.n} - 3px);--c:${corEmpresa(b.ev.empresa)}">
       <b>${esc(b.ev.empresa)}</b>
       <span>${fmtHora(deLocalISO(b.ev.ini))} às ${fimTxt}</span>
       <span>${nTec} ${nTec === 1 ? 'técnico' : 'técnicos'}, ${brl(b.ev.total)}</span>
