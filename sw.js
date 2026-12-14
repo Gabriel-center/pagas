@@ -2,7 +2,7 @@
    Serve para o site poder ser instalado como app e abrir mesmo sem internet.
    Sempre busca a versão nova primeiro; o cache só entra quando não há conexão.
    Chamadas ao servidor (Apps Script, outro domínio) nunca passam por aqui. */
-const CACHE = 'pagas-v1';
+const CACHE = 'pagas-v2';
 const BASE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => {
   self.skipWaiting();

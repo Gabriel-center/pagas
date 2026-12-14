@@ -41,9 +41,9 @@
   --fill:rgba(140,165,210,.13); --fill-2:rgba(140,165,210,.22);
   --sep:rgba(190,210,255,.09);
   --ink:#F4F7FC; --ink-2:rgba(222,232,248,.68); --ink-3:rgba(222,232,248,.42);
-  --accent:#F7893A; --accent-2:#FFB070; --accent-ink:#1E0F03; --accent-text:#FFA061; --accent-tint:rgba(247,137,58,.17);
+  --accent:#3E9BFF; --accent-2:#8BC8FF; --accent-ink:#00152E; --accent-text:#7CBCFF; --accent-tint:rgba(62,155,255,.17);
   --blue:#5B9BFF; --blue-tint:rgba(91,155,255,.16);
-  --orange:#FFA061; --orange-tint:rgba(247,137,58,.17);
+  --orange:#7CBCFF; --orange-tint:rgba(62,155,255,.17);
   --red:#FF6E61; --red-tint:rgba(255,110,97,.15);
   --green:#4CD38A; --yellow:#F3C552; --yellow-tint:rgba(243,197,82,.12);
   --glass:rgba(24,38,64,.42); --glass-strong:rgba(18,30,52,.78);
@@ -75,9 +75,9 @@ html.mola-ok{
     --fill:rgba(60,85,130,.09); --fill-2:rgba(60,85,130,.16);
     --sep:rgba(20,40,80,.1);
     --ink:#0A1426; --ink-2:rgba(10,20,38,.62); --ink-3:rgba(10,20,38,.4);
-    --accent:#F47B26; --accent-2:#FF9E57; --accent-ink:#1E0F03; --accent-text:#C9590C; --accent-tint:rgba(244,123,38,.14);
+    --accent:#1E7BEA; --accent-2:#5DA9FF; --accent-ink:#00152E; --accent-text:#0E63C7; --accent-tint:rgba(30,123,234,.14);
     --blue:#2A6FDB; --blue-tint:rgba(42,111,219,.11);
-    --orange:#C9590C; --orange-tint:rgba(244,123,38,.14);
+    --orange:#0E63C7; --orange-tint:rgba(30,123,234,.14);
     --red:#E0453A; --red-tint:rgba(224,69,58,.1);
     --green:#1F9A5B; --yellow:#9A6B00; --yellow-tint:rgba(214,160,20,.14);
     --glass:rgba(255,255,255,.5); --glass-strong:rgba(248,250,254,.8);
@@ -111,16 +111,16 @@ input:focus-visible,textarea:focus-visible{outline:none}
 /* Fundo: luz laranja e azul, parada (não repinta ao rolar). É o que o vidro refrata e tinge. */
 .fundo{position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:
-    radial-gradient(75% 50% at 100% -4%, rgba(247,137,58,.34), transparent 68%),
+    radial-gradient(75% 50% at 100% -4%, rgba(40,190,255,.34), transparent 68%),
     radial-gradient(55% 40% at -10% 36%, rgba(70,130,240,.24), transparent 70%),
-    radial-gradient(70% 50% at 108% 82%, rgba(247,137,58,.16), transparent 70%),
+    radial-gradient(70% 50% at 108% 82%, rgba(40,190,255,.16), transparent 70%),
     radial-gradient(70% 55% at 0% 108%, rgba(60,110,230,.3), transparent 70%),
     linear-gradient(180deg,#0B1527,#070E1B 60%)}
 @media (prefers-color-scheme: light){
   .fundo{background:
-    radial-gradient(75% 50% at 100% -4%, rgba(247,137,58,.26), transparent 68%),
+    radial-gradient(75% 50% at 100% -4%, rgba(40,190,255,.26), transparent 68%),
     radial-gradient(55% 40% at -10% 36%, rgba(70,130,240,.18), transparent 70%),
-    radial-gradient(70% 50% at 108% 82%, rgba(247,137,58,.12), transparent 70%),
+    radial-gradient(70% 50% at 108% 82%, rgba(40,190,255,.12), transparent 70%),
     radial-gradient(70% 55% at 0% 108%, rgba(60,110,230,.2), transparent 70%),
     linear-gradient(180deg,#EEF2F9,#E6ECF5)}
 }
@@ -156,7 +156,7 @@ html.lg-on .lg{
 .btn:active:not(:disabled){scale:.95;transition-duration:.12s;transition-timing-function:ease-out}
 .btn:disabled{opacity:.55;cursor:default}
 .btn svg{width:20px;height:20px}
-.btn-primario{background:linear-gradient(180deg,var(--accent-2),var(--accent) 60%);color:var(--accent-ink);box-shadow:inset 0 1px .5px rgba(255,255,255,.6),inset 0 -1px 1px rgba(150,60,0,.25),inset 0 0 0 .5px rgba(255,255,255,.2),0 10px 24px -12px rgba(247,137,58,.85)}
+.btn-primario{background:linear-gradient(180deg,var(--accent-2),var(--accent) 60%);color:var(--accent-ink);box-shadow:inset 0 1px .5px rgba(255,255,255,.6),inset 0 -1px 1px rgba(0,40,110,.25),inset 0 0 0 .5px rgba(255,255,255,.2),0 10px 24px -12px rgba(62,155,255,.85)}
 .btn-sec{background:var(--fill);color:var(--ink);box-shadow:var(--rim)}
 .btn-perigo{background:var(--red);color:#fff;box-shadow:inset 0 1px .5px rgba(255,255,255,.35)}
 .btn-texto{color:var(--accent-text);font-weight:600;font-size:16px;padding:8px 10px;border-radius:999px;transition:background-color .2s,scale .4s var(--mola-viva)}
@@ -214,8 +214,8 @@ textarea.inp{height:auto;min-height:88px;padding:12px 14px;resize:vertical;line-
 .login-caixa{width:100%;max-width:380px;display:flex;flex-direction:column;gap:22px}
 .marca{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;margin-bottom:6px}
 .marca-icone{width:76px;height:76px;border-radius:22px;display:grid;place-items:center;margin-bottom:10px;color:#fff;
-  background:linear-gradient(160deg,#FFA766,#EE7A2B 55%,#C95A12);
-  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.55),inset 0 -1px 1px rgba(0,0,0,.15),0 16px 34px -14px rgba(238,122,43,.8)}
+  background:linear-gradient(160deg,#8BC8FF,#3E9BFF 55%,#1E5FD0);
+  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.55),inset 0 -1px 1px rgba(0,0,0,.15),0 16px 34px -14px rgba(62,155,255,.8)}
 .marca-icone svg{width:38px;height:38px}
 .marca-nome{font:700 34px/1.1 var(--fonte-t);letter-spacing:-.02em}
 .marca-sub{color:var(--ink-2);font-size:16px}
@@ -241,7 +241,7 @@ textarea.inp{height:auto;min-height:88px;padding:12px 14px;resize:vertical;line-
 .nav-in{position:relative;max-width:680px;margin:0 auto;height:56px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:0 12px}
 .nav-esq{justify-self:start;display:flex;align-items:center;min-width:0}
 /* Marca da Rental Tech no canto: some quando o botão de voltar aparece no lugar */
-.marca-rt{height:15px;width:auto;margin-left:6px;opacity:.92;filter:drop-shadow(0 1px 6px rgba(0,0,0,.35));pointer-events:none;-webkit-user-select:none;user-select:none}
+.marca-rt{height:26px;width:auto;margin-left:4px;opacity:.92;filter:drop-shadow(0 1px 6px rgba(0,0,0,.35));pointer-events:none;-webkit-user-select:none;user-select:none}
 .nav-esq:has(#agVoltar:not(.hidden)) .marca-rt{display:none}
 @media (prefers-color-scheme: light){.marca-rt{filter:invert(1) brightness(.25) drop-shadow(0 1px 4px rgba(255,255,255,.4))}}
 .nav-dir{justify-self:end;display:flex;align-items:center;gap:8px}
@@ -284,8 +284,8 @@ textarea.inp{height:auto;min-height:88px;padding:12px 14px;resize:vertical;line-
 
 /* Cartão de destaque */
 .resumo{position:relative;overflow:hidden;border-radius:28px;padding:18px 20px 18px;display:flex;flex-direction:column;gap:4px;margin-bottom:6px;
-  background:radial-gradient(120% 140% at 100% 0%,rgba(247,137,58,.34),transparent 55%),radial-gradient(90% 120% at 0% 100%,rgba(70,130,240,.22),transparent 60%),var(--card);
-  box-shadow:inset 1.5px 1.5px 1px -1px var(--lg-rim),inset -1.5px -1.5px 1px -1px var(--lg-rim-2),inset 0 0 0 .5px var(--glass-edge),0 18px 40px -22px rgba(247,137,58,.55)}
+  background:radial-gradient(120% 140% at 100% 0%,rgba(40,190,255,.34),transparent 55%),radial-gradient(90% 120% at 0% 100%,rgba(70,130,240,.22),transparent 60%),var(--card);
+  box-shadow:inset 1.5px 1.5px 1px -1px var(--lg-rim),inset -1.5px -1.5px 1px -1px var(--lg-rim-2),inset 0 0 0 .5px var(--glass-edge),0 18px 40px -22px rgba(62,155,255,.55)}
 .resumo-rot{font-size:13px;font-weight:600;color:var(--ink-2);text-transform:uppercase;letter-spacing:.05em}
 .resumo-total{font:700 44px/1.05 var(--fonte-t);letter-spacing:-.035em;font-variant-numeric:tabular-nums;min-width:0}
 .resumo-linha{display:flex;align-items:center;gap:14px;margin:2px 0 6px}
@@ -376,17 +376,17 @@ html.valores-ocultos .olho .olho-risco{stroke-dashoffset:0}
   background:linear-gradient(to top,color-mix(in srgb,var(--canvas) 62%,transparent),transparent)}
 .dock-in{position:relative;max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px}
 .tabbar{pointer-events:auto;position:relative;isolation:isolate;flex:1;max-width:440px;height:var(--dock-h);border-radius:999px;padding:4px;display:flex;touch-action:none;-webkit-user-select:none;user-select:none}
-.lente{position:absolute;z-index:-1;left:0;top:4px;bottom:4px;width:0;border-radius:999px;background:linear-gradient(180deg,rgba(247,137,58,.26),rgba(247,137,58,.14));
+.lente{position:absolute;z-index:-1;left:0;top:4px;bottom:4px;width:0;border-radius:999px;background:linear-gradient(180deg,rgba(62,155,255,.26),rgba(62,155,255,.14));
   box-shadow:inset 0 1px .5px var(--glass-hi),inset 0 0 0 .5px var(--glass-edge);
   transition:transform .38s var(--mola),width .28s var(--assenta),scale .25s var(--mola-viva),background-color .2s;pointer-events:none}
 .tabbar.sem-anim .lente{transition:none}
-.tabbar.apertando .lente{scale:1.08 1.12;background:linear-gradient(180deg,rgba(247,137,58,.36),rgba(247,137,58,.2));transition:transform .14s ease-out,width .2s,scale .3s var(--mola-viva)}
+.tabbar.apertando .lente{scale:1.08 1.12;background:linear-gradient(180deg,rgba(62,155,255,.36),rgba(62,155,255,.2));transition:transform .14s ease-out,width .2s,scale .3s var(--mola-viva)}
 .aba{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:600;letter-spacing:0;color:var(--ink-2);border-radius:999px;transition:color .2s}
 .aba svg{width:25px;height:25px;transition:scale .35s var(--mola-viva)}
 .aba.ativa{color:var(--accent-text)}
 .mais{pointer-events:auto;position:relative;width:var(--dock-h);height:var(--dock-h);border-radius:50%;flex-shrink:0;display:grid;place-items:center;color:var(--accent-ink);
   background:linear-gradient(160deg,color-mix(in srgb,var(--accent-2) 92%,transparent),color-mix(in srgb,var(--accent) 86%,transparent) 65%)!important;
-  box-shadow:inset 1.5px 1.5px 1px -1px rgba(255,255,255,.75),inset -1.5px -1.5px 1px -1px rgba(255,255,255,.3),inset 0 0 16px rgba(255,255,255,.2),0 14px 30px -12px rgba(247,137,58,.8)!important;
+  box-shadow:inset 1.5px 1.5px 1px -1px rgba(255,255,255,.75),inset -1.5px -1.5px 1px -1px rgba(255,255,255,.3),inset 0 0 16px rgba(255,255,255,.2),0 14px 30px -12px rgba(62,155,255,.8)!important;
   -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
   transition:scale .38s var(--mola-viva),filter .25s}
 .mais>svg.cruz{width:28px;height:28px;transition:rotate .5s var(--mola)}
@@ -581,7 +581,7 @@ html.valores-ocultos .olho .olho-risco{stroke-dashoffset:0}
 .cal-dia.fds{color:var(--orange)}
 .cal-dia.hoje{font-weight:700}
 .cal-dia.hoje{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
-.cal-dia.sel{background:linear-gradient(180deg,var(--accent-2),var(--accent));color:var(--accent-ink);font-weight:700;box-shadow:0 6px 16px -6px rgba(247,137,58,.8)}
+.cal-dia.sel{background:linear-gradient(180deg,var(--accent-2),var(--accent));color:var(--accent-ink);font-weight:700;box-shadow:0 6px 16px -6px rgba(62,155,255,.8)}
 .cal-legenda{font-size:13px;color:var(--ink-3);margin-top:14px;text-align:center}
 
 /* ---------- Relógio ---------- */
