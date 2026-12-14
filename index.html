@@ -378,10 +378,13 @@ textarea.inp{height:auto;min-height:88px;padding:12px 14px;resize:vertical;line-
 /* Pintada uma vez, quase transparente e intocável, enquanto o navegador está ocioso: o primeiro toque já acha tudo desenhado. */
 .sheet.aquecendo{visibility:visible;opacity:.002;pointer-events:none}
 .painel{position:relative;width:100%;max-width:600px;max-height:calc(100dvh - env(safe-area-inset-top,0px) - 10px);border-radius:34px 34px 0 0;display:flex;flex-direction:column;overflow:hidden;color:var(--ink);}
-.painel.vidro-forte{box-shadow:inset 0 1px .5px var(--glass-hi),inset 0 0 0 .5px var(--glass-edge),0 -10px 40px -10px rgba(0,0,0,.35);-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--glass-strong)}
-/* O desfoque fica ligado desde o primeiro quadro (e no aquecimento), para a folha não aparecer transparente enquanto sobe. */
+.painel{--painel-solido:#0F1B30;--painel-vidro:var(--glass-strong)}
+/* Enquanto sobe, a folha é um fosco sólido da mesma cor do vidro assentado (nada de desfoque por quadro, que engasga no celular).
+   Quando assenta, o desfoque liga por baixo e a cor vai para o vidro translúcido aos poucos: a troca não aparece. */
+.painel.vidro-forte{box-shadow:inset 0 1px .5px var(--glass-hi),inset 0 0 0 .5px var(--glass-edge),0 -10px 40px -10px rgba(0,0,0,.35);-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--painel-solido);transition:background-color .35s ease-out}
+.sheet.fechando .painel.vidro-forte{transition:none}
 @media not (prefers-reduced-transparency: reduce){
-  .sheet.aberto .painel.vidro-forte,.sheet.aquecendo .painel.vidro-forte{-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%)}
+  .sheet.assentou .painel.vidro-forte{background-color:var(--painel-vidro);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%)}
 }
 .painel-alto{height:calc(100dvh - env(safe-area-inset-top,0px) - 10px)}
 .painel-cab{position:relative;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:10px;padding:16px 14px 10px;flex-shrink:0;touch-action:none;cursor:grab}
@@ -406,7 +409,7 @@ textarea.inp{height:auto;min-height:88px;padding:12px 14px;resize:vertical;line-
 /* Dentro das folhas, os grupos ficam um tom acima do vidro (no claro, brancos sobre o cinza). */
 .painel{--grupo-bg:rgba(150,180,240,.1)}
 .painel .grupo,.painel .chips-sel button:not([aria-pressed="true"]),.painel .ev-totais div,.painel .tec{box-shadow:var(--rim)}
-@media (prefers-color-scheme: light){.painel{--grupo-bg:rgba(255,255,255,.72)} .painel.vidro-forte{background:rgba(238,243,250,.82)}}
+@media (prefers-color-scheme: light){.painel{--grupo-bg:rgba(255,255,255,.72)} .painel{--painel-solido:#E5EAF2;--painel-vidro:rgba(238,243,250,.82)}}
 .painel .grupo,.painel .chips-sel button:not([aria-pressed="true"]),.painel .ev-totais div,.painel .tec,.painel .btn-sec{background:var(--grupo-bg)}
 .solta{background:var(--grupo-bg,var(--surface));box-shadow:var(--sombra-cartao)}
 .inp.solta:focus{background:var(--grupo-bg,var(--surface));box-shadow:var(--sombra-cartao),0 0 0 3.5px var(--accent-tint)}
