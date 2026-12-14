@@ -399,6 +399,10 @@ html.valores-ocultos .olho .olho-risco{stroke-dashoffset:0}
 @keyframes estalo{40%{scale:1.18}}
 .dock-in.so-mais{justify-content:flex-end}
 
+/* ---------- Compartilhar ID ---------- */
+.btn-icone{width:50px;padding:0}
+.btn-icone svg{width:22px;height:22px}
+
 /* ---------- Instalar como app ---------- */
 .app-topo{display:flex;align-items:center;gap:14px}
 .app-icone{width:64px;height:64px;border-radius:15px;box-shadow:0 8px 22px -8px rgba(0,0,0,.6),inset 0 0 0 .5px rgba(255,255,255,.2)}
@@ -547,7 +551,7 @@ html.valores-ocultos .olho .olho-risco{stroke-dashoffset:0}
 .det-total{font:700 44px/1.05 var(--fonte-t);letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-top:6px}
 .det-hero .chips{justify-content:center;margin:6px 0 0}
 .det-notas{display:flex;flex-direction:column;gap:6px;padding:0 4px}
-.acoes-det{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acoes-det{display:grid;grid-template-columns:1fr 50px 1fr;gap:10px}
 .btn-id{font-variant-numeric:tabular-nums;letter-spacing:.03em}
 .btn-id svg{width:17px;height:17px}
 .excluir-linha{color:var(--red);justify-content:center}
@@ -824,6 +828,7 @@ body.travado .toast{bottom:calc(env(safe-area-inset-bottom,0px) + 110px)}
     <div class="painel-rodape">
       <div class="acoes-det">
         <button type="button" id="detCopiar" class="btn btn-sec btn-id"></button>
+        <button type="button" id="detCompartilhar" class="btn btn-sec btn-icone" aria-label="Compartilhar o ID"></button>
         <button type="button" id="detEditar" class="btn btn-primario">Editar</button>
       </div>
     </div>
@@ -1593,6 +1598,7 @@ function entrarApp(){
   atualizarAdmUI();
   irPara('pagas');
   renderPagas();
+  abrirRefPendente();
 }
 function atualizarAdmUI(){
   const adm = !!(sessao && sessao.adm);
@@ -1903,6 +1909,44 @@ async function copiar(texto){
     ta.remove();
   }
   toast(ok ? `ID ${texto} copiado.` : `Não foi possível copiar. O ID é ${texto}.`, !ok);
+}
+
+/* ---------- Compartilhar um ID por link ----------
+   O link leva o ID (…/pagas/?ref=RT-XXXXXX). Quem toca nele cai direto na nova paga com aquela referência. */
+function linkRef(id){ return location.origin + location.pathname.replace(/[^\/]*$/, '') + '?ref=' + encodeURIComponent(id); }
+async function compartilharId(id){
+  const p = acharPaga(id);
+  const link = linkRef(id);
+  const texto = `Lança a sua paga${p ? ' do ' + p.evento : ''} no Pagas com o meu ID ${id}:`;
+  if(navigator.share){
+    try{ await navigator.share({title: 'Pagas · ID ' + id, text: texto, url: link}); return; }
+    catch(e){ if(e && e.name === 'AbortError') return; }
+  }
+  let ok = false;
+  try{ await navigator.clipboard.writeText(texto + ' ' + link); ok = true; }catch(e){}
+  toast(ok ? 'Link copiado. É só colar na conversa.' : `Não deu para compartilhar. O ID é ${id}.`, !ok);
+}
+// ?ref=RT-XXXXXX no endereço, ou texto compartilhado para o app (Android): guarda e abre depois do login
+let REF_PENDENTE = (() => {
+  try{
+    const q = new URLSearchParams(location.search);
+    const bruto = [q.get('ref'), q.get('text'), q.get('url'), q.get('title')].filter(Boolean).join(' ');
+    const m = /RT-?[A-Z0-9]{6}/i.exec(bruto);
+    if(['ref','text','url','title'].some(k => q.has(k))){
+      ['ref','text','url','title'].forEach(k => q.delete(k));
+      const qs = q.toString(); history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+    }
+    return m ? normalizarId(m[0]) : null;
+  }catch(e){ return null; }
+})();
+function abrirRefPendente(){
+  if(!REF_PENDENTE || !sessao) return;
+  const id = REF_PENDENTE; REF_PENDENTE = null;
+  setTimeout(() => {
+    $('#fRefId').value = id; $('#refErro').textContent = '';
+    abrirSheet('sheetRef');
+    $('#formRef').requestSubmit();
+  }, 450);
 }
 
 async function excluir(id){
@@ -3105,11 +3149,12 @@ function menuPaga(card){
     itens: [
       {acao:'editar', texto:'Editar', icone:ICONE_LAPIS},
       {acao:'copiar', texto:`Copiar ID ${esc(p.id)}`, icone:ICONE_COPIAR},
+      {acao:'compartilhar', texto:'Compartilhar ID', icone:ICONE_COMPARTILHAR},
       '-',
       {acao:'excluir', texto:'Excluir', icone:ICONE_LIXO, perigo:true}
     ],
     aoFechar: () => card.classList.remove('erguida'),
-    aoEscolher: a => { if(a === 'editar') abrirEdicao(id); else if(a === 'copiar') copiar(id); else if(a === 'excluir') excluir(id); }
+    aoEscolher: a => { if(a === 'editar') abrirEdicao(id); else if(a === 'copiar') copiar(id); else if(a === 'compartilhar') compartilharId(id); else if(a === 'excluir') excluir(id); }
   });
 }
 
@@ -3238,6 +3283,8 @@ function agendarAquecimento(){
   ocioso(proximo);
 }
 $('#detCopiar').addEventListener('click', () => { if(DET_ID) copiar(DET_ID); });
+$('#detCompartilhar').innerHTML = ICONE_COMPARTILHAR;
+$('#detCompartilhar').addEventListener('click', () => { if(DET_ID) compartilharId(DET_ID); });
 $('#detEditar').addEventListener('click', () => { const id = DET_ID; fecharSheet('sheetDet'); abrirEdicao(id); });
 $('#detCorpo').addEventListener('click', async e => {
   if(!e.target.closest('#detExcluir')) return;
@@ -3383,6 +3430,7 @@ async function boot(){
     }
   } else {
     mostrarLogin();
+    if(REF_PENDENTE) setTimeout(() => toast(`Entre para lançar a paga com o ID ${REF_PENDENTE}.`), 500);
   }
 }
 boot();
