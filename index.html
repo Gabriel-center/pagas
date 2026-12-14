@@ -244,6 +244,7 @@ textarea.inp{height:auto;min-height:88px;padding:12px 14px;resize:vertical;line-
 /* ---------- Conteúdo ---------- */
 .wrap{max-width:680px;margin:0 auto;padding:0 16px calc(env(safe-area-inset-bottom,0px) + var(--dock-h) + 48px)}
 .titulo-grande{font:700 34px/1.12 var(--fonte-t);letter-spacing:-.022em;padding:2px 4px 0;margin-bottom:6px;overflow-wrap:anywhere}
+.titulo-nome{color:var(--accent-text)}
 .dica{font-size:14px;color:var(--ink-2);margin:0 4px 20px;line-height:1.45}
 .dica b{color:var(--ink);font-weight:600}
 .faixa-demo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 18px;padding:6px 6px 6px 14px;border-radius:999px;background:var(--yellow-tint);color:var(--yellow);font-size:13px;font-weight:600}
@@ -727,7 +728,7 @@ body.travado .toast{bottom:calc(env(safe-area-inset-bottom,0px) + 110px)}
 
   <main class="wrap">
     <section id="vPagas" class="vista">
-      <h1 class="titulo-grande">Pagas</h1>
+      <h1 class="titulo-grande" id="tituloPagas">Pagas <span class="titulo-nome" id="tituloNome"></span></h1>
       <div id="demoApp" class="faixa-demo hidden">
         <span>Modo demonstração: dados só neste navegador.</span>
         <button type="button" id="btnResetDemo" class="btn-texto">Apagar dados</button>
@@ -2779,6 +2780,8 @@ function mostrarNome(){
   const nome = (sessao && sessao.nome) || '';
   $('#uInicial').textContent = (nome.trim()[0] || '?').toUpperCase();
   $('#btnConta').setAttribute('aria-label', `Conta: ${nome}`);
+  $('#tituloNome').textContent = nome.trim();      // "Pagas Fulano" no topo
+  if(VISTA === 'pagas') atualizarNav();
 }
 
 /* ---------- Barra do topo: título pequeno aparece quando o grande sai de vista ---------- */
