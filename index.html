@@ -3,6 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pagas">
 <meta name="theme-color" content="#070E1B" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#E9EEF6" media="(prefers-color-scheme: light)">
 <meta name="color-scheme" content="dark light">
@@ -233,6 +240,10 @@ textarea.inp{height:auto;min-height:88px;padding:12px 14px;resize:vertical;line-
 .nav.rolou::before{opacity:1}
 .nav-in{position:relative;max-width:680px;margin:0 auto;height:56px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:0 12px}
 .nav-esq{justify-self:start;display:flex;align-items:center;min-width:0}
+/* Marca da Rental Tech no canto: some quando o botão de voltar aparece no lugar */
+.marca-rt{height:15px;width:auto;margin-left:6px;opacity:.92;filter:drop-shadow(0 1px 6px rgba(0,0,0,.35));pointer-events:none;-webkit-user-select:none;user-select:none}
+.nav-esq:has(#agVoltar:not(.hidden)) .marca-rt{display:none}
+@media (prefers-color-scheme: light){.marca-rt{filter:invert(1) brightness(.25) drop-shadow(0 1px 4px rgba(255,255,255,.4))}}
 .nav-dir{justify-self:end;display:flex;align-items:center;gap:8px}
 .nav-titulo{font-weight:600;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:56vw;opacity:0;translate:0 6px;transition:opacity .2s,translate .35s var(--mola)}
 .nav.rolou .nav-titulo{opacity:1;translate:0 0}
@@ -387,6 +398,20 @@ html.valores-ocultos .olho .olho-risco{stroke-dashoffset:0}
 .mais.estalou{animation:estalo .5s var(--mola-viva)}
 @keyframes estalo{40%{scale:1.18}}
 .dock-in.so-mais{justify-content:flex-end}
+
+/* ---------- Instalar como app ---------- */
+.app-topo{display:flex;align-items:center;gap:14px}
+.app-icone{width:64px;height:64px;border-radius:15px;box-shadow:0 8px 22px -8px rgba(0,0,0,.6),inset 0 0 0 .5px rgba(255,255,255,.2)}
+.app-topo b{display:block;font:600 19px/1.2 var(--fonte-t)}
+.app-topo span{color:var(--ink-2);font-size:14px}
+.passos{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;counter-reset:passo}
+.passos li{counter-increment:passo;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:var(--grupo-bg);box-shadow:var(--rim);font-size:15.5px;line-height:1.35;animation:passoEntra .42s var(--mola-viva) both}
+.passos li::before{content:counter(passo);flex-shrink:0;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;color:#fff;background:linear-gradient(160deg,#5B9BFF,#2F6BE0)}
+.passos li:nth-child(2){animation-delay:.05s}.passos li:nth-child(3){animation-delay:.1s}.passos li:nth-child(4){animation-delay:.15s}
+.passos .ic{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--fill);vertical-align:middle;margin:0 2px;color:var(--blue)}
+.passos .ic svg{width:18px;height:18px}
+@keyframes passoEntra{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion: reduce){.passos li{animation:none}}
 
 /* ---------- Folhas (painéis) ---------- */
 /* Folhas fechadas ficam montadas e invisíveis (não display:none): assim estilo e layout já estão prontos
@@ -717,6 +742,7 @@ body.travado .toast{bottom:calc(env(safe-area-inset-bottom,0px) + 110px)}
   <header class="nav" id="nav">
     <div class="nav-in">
       <div class="nav-esq">
+        <img src="rental-tech.svg" alt="Rental Tech" class="marca-rt" id="marcaRT" onerror="this.remove()">
         <button type="button" id="agVoltar" class="voltar lg hidden" aria-label="Voltar para o mês"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg><span>Mês</span></button>
       </div>
       <div class="nav-titulo" id="navTitulo" aria-hidden="true"></div>
@@ -939,6 +965,31 @@ body.travado .toast{bottom:calc(env(safe-area-inset-bottom,0px) + 110px)}
   </form>
 </div>
 
+<!-- ======================= INSTALAR COMO APP ======================= -->
+<div class="sheet" id="sheetApp">
+  <div class="painel vidro-forte" role="dialog" aria-modal="true" aria-labelledby="tApp">
+    <div class="painel-cab">
+      <button type="button" class="fechar redondo lg" data-fechar aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <h2 id="tApp">Instalar o app</h2>
+    </div>
+    <div class="painel-corpo" style="gap:18px">
+      <div class="app-topo">
+        <img class="app-icone" src="icon-192.png" alt="" width="64" height="64">
+        <div><b>Pagas</b><span>Rental Tech</span></div>
+      </div>
+      <p class="texto">Com o app na tela de início, o Pagas abre em tela cheia, sem a barra do navegador, como um aplicativo.</p>
+      <div class="seg" id="segApp" role="group" aria-label="Seu celular">
+        <button type="button" data-so="ios" aria-pressed="true">iPhone</button>
+        <button type="button" data-so="android" aria-pressed="false">Android</button>
+      </div>
+      <ol class="passos" id="passosApp"></ol>
+    </div>
+    <div class="painel-rodape acoes hidden" id="rodApp">
+      <button type="button" class="btn btn-primario" id="btnInstalarJa">Instalar agora</button>
+    </div>
+  </div>
+</div>
+
 <!-- ======================= CONFIRMAÇÃO ======================= -->
 <div class="sheet sobre" id="sheetConf">
   <div class="painel vidro-forte" role="alertdialog" aria-modal="true" aria-labelledby="tConf" aria-describedby="pConf">
@@ -1070,6 +1121,10 @@ const ICONE_CHEV = '<svg class="mes-chev" viewBox="0 0 24 24" fill="none" stroke
 const ICONE_LAPIS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>';
 const ICONE_LIXO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
 const ICONE_SAIR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/></svg>';
+const ICONE_INSTALAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 7v7M9 11.5l3 3 3-3"/></svg>';
+const ICONE_COMPARTILHAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+const ICONE_MAIS_QUADRADO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
+const ICONE_PONTOS = '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>';
 const ICONE_CLASSICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/></svg>';
 
 /* ============================================================================
@@ -3058,6 +3113,47 @@ function menuPaga(card){
   });
 }
 
+/* ---------- Instalar como app (PWA) ---------- */
+let PEDIDO_INSTALAR = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); PEDIDO_INSTALAR = e; atualizarInstalar(); });
+addEventListener('appinstalled', () => { PEDIDO_INSTALAR = null; fecharSheet('sheetApp'); toast('App instalado. Ele já está na sua tela de início.'); });
+function appInstalado(){ return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; }
+const ehIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const PASSOS_APP = {
+  ios: [
+    'Abra este site no <b>Safari</b>.',
+    `Toque em <b>Compartilhar</b> <span class="ic">${ICONE_COMPARTILHAR}</span> na barra do Safari.`,
+    `Role e toque em <b>Adicionar à Tela de Início</b> <span class="ic">${ICONE_MAIS_QUADRADO}</span>.`,
+    'Toque em <b>Adicionar</b>. O Pagas aparece entre os seus apps.'
+  ],
+  android: [
+    'Abra este site no <b>Chrome</b>.',
+    `Toque no menu <span class="ic">${ICONE_PONTOS}</span> no canto de cima.`,
+    'Toque em <b>Instalar app</b> (ou <b>Adicionar à tela inicial</b>).',
+    'Confirme em <b>Instalar</b>. O Pagas aparece entre os seus apps.'
+  ]
+};
+function mostrarPassos(so){
+  $$('#segApp button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.so === so)));
+  atualizarSeg($('#segApp'));
+  $('#passosApp').innerHTML = PASSOS_APP[so].map(p => `<li><span>${p}</span></li>`).join('');
+}
+function atualizarInstalar(){ $('#rodApp').classList.toggle('hidden', !PEDIDO_INSTALAR); }
+function abrirInstalar(){
+  mostrarPassos(window.__soInstalar || (ehIOS() ? 'ios' : 'android'));
+  atualizarInstalar();
+  abrirSheet('sheetApp');
+}
+$('#segApp').addEventListener('click', e => { const b = e.target.closest('button[data-so]'); if(b) mostrarPassos(b.dataset.so); });
+$('#btnInstalarJa').addEventListener('click', async () => {
+  if(!PEDIDO_INSTALAR) return;
+  PEDIDO_INSTALAR.prompt();
+  try{ await PEDIDO_INSTALAR.userChoice; }catch(e){}
+  PEDIDO_INSTALAR = null; atualizarInstalar();
+});
+// O service worker só existe para o app poder ser instalado e abrir sem internet; ele sempre busca a versão nova primeiro.
+if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+
 function urlClassica(){
   const q = location.search.slice(1).split('&').filter(x => x && !/^(vidro|classic)(=|$)/.test(x)).join('&');
   return location.pathname.replace(/[^\/]*$/, '') + '?classic' + (q ? '&' + q : '') + location.hash;
@@ -3068,13 +3164,15 @@ $('#btnConta').addEventListener('click', () => {
     ancora: $('#btnConta'),
     cab: `<div class="menu-cab"><b>${esc(sessao ? sessao.nome : '')}</b>${sessao && sessao.adm ? 'Administrador' : 'Técnico'}${MODO_DEMO ? ' · demonstração' : ''}</div><hr>`,
     itens: [
+      ...(appInstalado() ? [] : [{acao:'instalar', texto:'Instalar app', icone:ICONE_INSTALAR}]),
       {acao:'classica', texto:'Versão clássica', icone:ICONE_CLASSICO},
       ...(MODO_DEMO ? [{acao:'reset', texto:'Apagar dados de teste', icone:ICONE_LIXO}] : []),
       '-',
       {acao:'sair', texto:'Sair', icone:ICONE_SAIR, perigo:true}
     ],
     aoEscolher: a => {
-      if(a === 'classica') location.href = urlClassica();
+      if(a === 'instalar') abrirInstalar();
+      else if(a === 'classica') location.href = urlClassica();
       else if(a === 'reset') $('#btnResetDemo').click();
       else if(a === 'sair') sair();
     }
