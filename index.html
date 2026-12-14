@@ -1998,7 +1998,8 @@ function toast(msg, erro){
   btn.addEventListener('contextmenu', e => e.preventDefault());
   btn.addEventListener('click', e => {
     if(disparou){ disparou = false; e.preventDefault(); return; }
-    abrirForm();
+    // Na Agenda, com um dia aberto, a paga nova já vem nesse dia.
+    abrirForm(VISTA === 'agenda' && AG.visao === 'dia' && AG.dia ? {dia: AG.dia} : {});
   });
 })();
 
@@ -2038,7 +2039,8 @@ function abrirForm(opc = {}){
   Object.assign(form, {tipos:new Set(), especial:'nao', fimEditado:false, referencia:null, tentou:false, backdropQtd:1, editando:null});
   $('#fEvento').value = ''; $('#fObs').value = '';
   $('#fRessOn').checked = false; $('#fRessValor').value = ''; $('#fCustomValor').value = '';
-  $('#fIniData').value = fmtData(new Date()); $('#fIniHora').value = '';
+  // Com um dia escolhido (Agenda aberta num dia, ou evento da equipe), a paga começa e termina nesse dia; as horas ficam em branco.
+  $('#fIniData').value = fmtData(opc.dia ? dataDeISO(opc.dia) : new Date()); $('#fIniHora').value = '';
   copiarFim();
 
   const preencherDatas = (ini, fim) => {
@@ -2704,7 +2706,7 @@ $('#agCorpo').addEventListener('pointerdown', e => {
     const ev = (agEventos(AG.dados[dia.slice(0,7)])[dia] || []).find(x => x.chave === chave);
     if(!ev) return;
     if(navigator.vibrate) navigator.vibrate(15);
-    abrirForm({evento: ev.empresa});
+    abrirForm({evento: ev.empresa, dia: ev.dia});
   }, 480);
 });
 $('#agCorpo').addEventListener('pointermove', e => {
