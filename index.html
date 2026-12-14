@@ -602,6 +602,10 @@ body.travado .toast{bottom:calc(env(safe-area-inset-bottom,0px) + 110px)}
 .ag-dia.hoje .ag-num{background:var(--accent);color:var(--accent-ink)}
 .ag-chip{display:block;font-size:10.5px;font-weight:600;line-height:17px;padding:0 5px;border-radius:5px;background:color-mix(in srgb,var(--c) 24%,transparent);color:var(--cor-txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ag-chip,.ag-ev{--cor-txt:color-mix(in srgb,var(--c) 70%,#fff)}
+/* Eventos da equipe (quem não é ADM): transparentes, com borda tracejada. Segurar dá um leve aperto. */
+.ag-chip.alheio{background:transparent;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 45%,transparent);opacity:.55;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.ag-ev.alheio{background:color-mix(in srgb,var(--c) 9%,transparent);box-shadow:inset 3px 0 0 color-mix(in srgb,var(--c) 50%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--c) 30%,transparent);opacity:.6;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.ag-chip.alheio.segurando,.ag-ev.alheio.segurando{opacity:.9;scale:.96;transition:opacity .45s,scale .45s ease}
 @media (prefers-color-scheme: light){.ag-chip,.ag-ev{--cor-txt:color-mix(in srgb,var(--c) 72%,#000)}}
 .ag-mais{font-size:11px;color:var(--ink-2);padding:0 4px;font-weight:700}
 .ag-dica{font-size:13px;color:var(--ink-3);margin:12px 4px 0}
@@ -1262,7 +1266,10 @@ async function api(action, dados = {}){
     res = {ok:false, erro: e.name === 'AbortError' ? 'O servidor demorou demais para responder. Tente de novo.' : 'Sem conexão com o servidor. Verifique a internet e tente de novo.'};
   }
   entrada.ms = Math.round(performance.now() - t0);
-  entrada.res = res;
+  // Agenda de quem não é ADM: o registro de Envios também não guarda nomes nem valores dos outros.
+  entrada.res = (action === 'admMes' && sessao && !sessao.adm && res && res.pagas)
+    ? Object.assign({}, res, {pagas: res.pagas.map(p => norm(p.tecnico || '') === norm(sessao.nome) ? p : {evento:p.evento, inicio:p.inicio, fim:p.fim, outro:true})})
+    : res;
   entrada.ok = !!(res && res.ok);
   ENVIOS.unshift(entrada);
   if(ENVIOS.length > 60) ENVIOS.pop();
@@ -1472,8 +1479,7 @@ async function servidorDemo(req){
       }
       case 'admMes': {
         const u = exigirSessao();
-        if(!u.adm) return {ok:false, codigo:'ADM', erro:'Só administradores podem ver a agenda.'};
-        const out = [];
+        const out = [];      // todos podem pedir; quem não é ADM tem nomes e valores dos outros descartados na tela
         d.usuarios.forEach(x => (d.pagas[x.nome]||[]).forEach(p => { if(p.inicio.slice(0,7) === req.mes) out.push(Object.assign({}, p, {tecnico:x.nome})); }));
         return {ok:true, mes:req.mes, pagas: out.sort((a,b) => a.inicio.localeCompare(b.inicio))};
       }
@@ -1534,9 +1540,9 @@ function entrarApp(){
 }
 function atualizarAdmUI(){
   const adm = !!(sessao && sessao.adm);
-  $('#abaAgenda').classList.toggle('hidden', !adm);
+  $('#abaAgenda').classList.toggle('hidden', !sessao);     // Agenda para todos; o que cada um vê depende de ser ADM
+  if(AG.adm !== adm){ AG.dados = {}; AG.erro = {}; AG.adm = adm; if(!$('#vAgenda').classList.contains('hidden')) abrirAgenda(); }
   posicionarLente(false);
-  if(!adm && !$('#vAgenda').classList.contains('hidden')) irPara('pagas');
 }
 function encerrarLocal(){
   store.del(CHAVE_SESSAO);
@@ -1881,7 +1887,7 @@ function renderEnvios(){
 $('#btnLimparEnvios').addEventListener('click', () => { ENVIOS = []; renderEnvios(); });
 
 function irPara(v){
-  if(v === 'agenda' && !(sessao && sessao.adm)) v = 'pagas';
+  if(v === 'agenda' && !sessao) v = 'pagas';
   const antes = VISTA;
   VISTA = v;
   if(v !== 'agenda') $('#agVoltar').classList.add('hidden');
@@ -2040,6 +2046,7 @@ function abrirForm(opc = {}){
     if(i){ $('#fIniData').value = fmtData(i); $('#fIniHora').value = fmtHora(i); }
     if(f){ $('#fFimData').value = fmtData(f); $('#fFimHora').value = fmtHora(f); form.fimEditado = true; }
   };
+  if(opc.evento && !pre && !pg) $('#fEvento').value = opc.evento;
   if(pre){
     $('#fEvento').value = pre.evento || '';
     preencherDatas(pre.inicio, pre.fim);
@@ -2435,7 +2442,9 @@ $$('[data-rel]').forEach(b => b.addEventListener('click', () => abrirRel(b.datas
    AGENDA DO ADM
    Mês → dia → evento. Os dados de outros técnicos ficam só na memória.
    ========================================================================== */
-const AG = {mes:null, dia:null, visao:'mes', dados:{}, carregando:new Set(), erro:{}};
+const AG = {mes:null, dia:null, visao:'mes', dados:{}, carregando:new Set(), erro:{}, adm:null};
+// Quem não é ADM vê as próprias pagas cheias e os eventos da equipe transparentes, sem nomes nem valores dos outros.
+const agEquipe = () => !(sessao && sessao.adm);
 const CORES_AG = ['#0A84FF','#FF9F0A','#30D158','#BF5AF2','#FF375F','#40C8E0','#5E5CE6','#AC8E68'];   // cores do Calendário
 const ALTURA_HORA = 48;
 
@@ -2464,10 +2473,15 @@ async function agCarregar(mes, forcar){
   AG.carregando.add(mes);
   delete AG.erro[mes];
   renderAgenda();
+  const equipe = agEquipe();
   const r = await api('admMes', {mes});
   AG.carregando.delete(mes);
-  if(!sessao) return;
-  if(r.ok) AG.dados[mes] = r.pagas || [];
+  if(!sessao || equipe !== agEquipe()) return;
+  // Para quem não é ADM, das pagas dos outros sobram só empresa e horário: nome e valores são descartados aqui, antes de guardar.
+  if(r.ok) AG.dados[mes] = !equipe ? (r.pagas || [])
+    : (r.pagas || []).map(p => norm(p.tecnico || '') === norm(sessao.nome) ? p
+        : {evento:p.evento, inicio:p.inicio, fim:p.fim, alheia:true, calculo:{total:0}});
+  else if(equipe && r.codigo === 'ADM') AG.erro[mes] = 'O servidor ainda só libera a Agenda para administradores.';
   else if(r.codigo === 'ADM'){
     sessao.adm = false; guardarSessao(); atualizarAdmUI();
     toast(r.erro, true);
@@ -2483,8 +2497,8 @@ function agEventos(pagas){
   (pagas || []).forEach(p => {
     const dia = p.inicio.slice(0,10), k = norm(p.evento);
     porDia[dia] = porDia[dia] || {};
-    const ev = porDia[dia][k] = porDia[dia][k] || {chave:k, empresa:p.evento, dia, pagas:[], ini:p.inicio, fim:p.fim, total:0};
-    ev.pagas.push(p);
+    const ev = porDia[dia][k] = porDia[dia][k] || {chave:k, empresa:p.evento, dia, pagas:[], ini:p.inicio, fim:p.fim, total:0, meu:false};
+    if(!p.alheia){ ev.pagas.push(p); ev.meu = true; }
     if(p.inicio < ev.ini) ev.ini = p.inicio;
     if(p.fim > ev.fim) ev.fim = p.fim;
     ev.total = Math.round((ev.total + p.calculo.total) * 100) / 100;
@@ -2513,7 +2527,10 @@ function renderAgMes(){
   $('#agTitulo').textContent = `${MESES[m-1]} ${y}`;
   $('#agVoltar').classList.add('hidden');
 
-  if(pagas){
+  if(pagas && agEquipe()){
+    const todos = Object.values(eventos).flat(), meus = todos.filter(e => e.meu).length, outros = todos.length - meus;
+    $('#agResumo').textContent = `${meus} ${meus === 1 ? 'evento seu' : 'eventos seus'}, ${outros} da equipe${carregando ? ' (atualizando…)' : ''}`;
+  } else if(pagas){
     const nEv = Object.values(eventos).reduce((s,l) => s + l.length, 0);
     const total = pagas.reduce((s,p) => s + p.calculo.total, 0);
     $('#agResumo').textContent = `${nEv} ${nEv === 1 ? 'evento' : 'eventos'}, ${pagas.length} ${pagas.length === 1 ? 'paga' : 'pagas'}, ${brl(total)} no mês${carregando ? ' (atualizando…)' : ''}`;
@@ -2537,13 +2554,14 @@ function renderAgMes(){
     const rotulo = `${d.getDate()} de ${MESES[d.getMonth()]}${evs.length ? `, ${evs.length} ${evs.length === 1 ? 'evento' : 'eventos'}` : ''}`;
     h += `<button type="button" class="ag-dia${fora ? ' fora' : ''}${iso === hoje ? ' hoje' : ''}" data-ag-dia="${iso}" aria-label="${rotulo}">
       <span class="ag-num">${d.getDate()}</span>
-      ${visiveis.map(ev => `<span class="ag-chip" style="--c:${corEmpresa(ev.empresa)}" data-ag-ev="${iso}|${esc(ev.chave)}">${esc(ev.empresa)}</span>`).join('')}
+      ${visiveis.map(ev => `<span class="ag-chip${agEquipe() && !ev.meu ? ' alheio' : ''}" style="--c:${corEmpresa(ev.empresa)}" data-ag-ev="${iso}|${esc(ev.chave)}">${esc(ev.empresa)}</span>`).join('')}
       ${resto > 0 ? `<span class="ag-mais">+${resto}</span>` : ''}
     </button>`;
   }
   h += '</div>';
   $('#agCorpo').innerHTML = statusAgenda(AG.mes) + `<div class="ag-mes${carregando && !pagas ? ' ag-carregando' : ''}">${h}</div>`
-    + '<p class="ag-dica">Toque num dia para ver a programação. Toque num evento para ver os técnicos.</p>';
+    + (agEquipe() ? '<p class="ag-dica">Seus eventos aparecem cheios; os da equipe, transparentes. <b>Segure</b> um evento da equipe para lançar sua paga nele.</p>'
+                  : '<p class="ag-dica">Toque num dia para ver a programação. Toque num evento para ver os técnicos.</p>');
 }
 
 // Distribui eventos que se sobrepõem lado a lado, como no Google Agenda.
@@ -2570,7 +2588,10 @@ function renderAgDia(){
   const dd = dataDeISO(AG.dia);
   $('#agTitulo').textContent = `${DIAS_LONGO[dd.getDay()]}, ${dd.getDate()} de ${MESES[dd.getMonth()].toLowerCase()}`;
   $('#agVoltar').classList.remove('hidden');
-  if(pagas){
+  if(pagas && agEquipe()){
+    const meus = evs.filter(e => e.meu).length;
+    $('#agResumo').textContent = evs.length ? `${meus} ${meus === 1 ? 'evento seu' : 'eventos seus'}, ${evs.length - meus} da equipe` : 'Nenhum evento neste dia.';
+  } else if(pagas){
     const total = evs.reduce((s,e) => s + e.total, 0);
     $('#agResumo').textContent = evs.length ? `${evs.length} ${evs.length === 1 ? 'evento' : 'eventos'}, ${brl(total)}` : 'Nenhum evento neste dia.';
   } else $('#agResumo').textContent = carregando ? 'Carregando…' : '';
@@ -2596,11 +2617,14 @@ function renderAgDia(){
     const alt = Math.max(24, (Math.min(b.e, 1440) - b.s) * ALTURA_HORA / 60 - 2);
     const fimTxt = fmtHora(deLocalISO(b.ev.fim)) + (passa ? ' (dia seguinte)' : '');
     const nTec = b.ev.pagas.length;
-    h += `<button type="button" class="ag-ev" data-ag-ev="${AG.dia}|${esc(b.ev.chave)}"
+    const alheio = agEquipe() && !b.ev.meu;
+    const linha3 = !agEquipe() ? `${nTec} ${nTec === 1 ? 'técnico' : 'técnicos'}, ${brl(b.ev.total)}`
+                 : alheio ? 'Equipe · segure para lançar' : (nTec > 1 ? `Suas ${nTec} pagas` : 'Sua paga');
+    h += `<button type="button" class="ag-ev${alheio ? ' alheio' : ''}" data-ag-ev="${AG.dia}|${esc(b.ev.chave)}"
       style="top:${top}px;height:${alt}px;left:calc(${b.col} * 100% / ${b.n});width:calc(100% / ${b.n} - 3px);--c:${corEmpresa(b.ev.empresa)}">
       <b>${esc(b.ev.empresa)}</b>
       <span>${fmtHora(deLocalISO(b.ev.ini))} às ${fimTxt}</span>
-      <span>${nTec} ${nTec === 1 ? 'técnico' : 'técnicos'}, ${brl(b.ev.total)}</span>
+      <span>${linha3}</span>
     </button>`;
   });
   h += '</div></div></div>';
@@ -2614,14 +2638,17 @@ function renderAgDia(){
 function abrirEvento(dia, chave){
   const ev = (agEventos(AG.dados[dia.slice(0,7)])[dia] || []).find(e => e.chave === chave);
   if(!ev) return;
+  if(agEquipe() && !ev.meu){ toast('Segure o evento para lançar sua paga nele.'); return; }
   const passa = ev.fim.slice(0,10) !== dia;
   $('#evCor').style.background = corEmpresa(ev.empresa);
   $('#tEvento').textContent = ev.empresa;
   $('#evSub').textContent = `${dataLonga(dia)}, ${fmtHora(deLocalISO(ev.ini))} às ${fmtHora(deLocalISO(ev.fim))}${passa ? ' do dia seguinte' : ''}`;
-  const tecnicos = [...ev.pagas].sort((a,b) => a.tecnico.localeCompare(b.tecnico, 'pt-BR'));
+  const equipe = agEquipe();
+  const tecnicos = equipe ? ev.pagas.map(p => Object.assign({}, p, {tecnico: sessao.nome}))
+                          : [...ev.pagas].sort((a,b) => a.tecnico.localeCompare(b.tecnico, 'pt-BR'));
   $('#evCorpo').innerHTML = `
     <div class="ev-totais">
-      <div><span>Técnicos</span><strong>${tecnicos.length}</strong></div>
+      <div><span>${equipe ? 'Suas pagas' : 'Técnicos'}</span><strong>${tecnicos.length}</strong></div>
       <div><span>Soma das pagas</span><strong>${brl(ev.total)}</strong></div>
     </div>
     ${tecnicos.map(p => {
@@ -2661,6 +2688,33 @@ $('#agHoje').addEventListener('click', () => {
 });
 $('#agVoltar').addEventListener('click', () => { AG.visao = 'mes'; AG.mes = AG.dia.slice(0,7); renderAgenda(); });
 $('#agAtualizar').addEventListener('click', () => agCarregar(AG.visao === 'dia' ? AG.dia.slice(0,7) : AG.mes, true));
+// Segurar um evento da equipe abre o formulário com o nome do evento já preenchido (o horário fica para a pessoa).
+const toqueAg = {timer:null, el:null, x:0, y:0, disparou:false};
+function cancelarToqueAg(){ clearTimeout(toqueAg.timer); if(toqueAg.el) toqueAg.el.classList.remove('segurando'); toqueAg.el = null; }
+$('#agCorpo').addEventListener('pointerdown', e => {
+  const el = e.target.closest('.alheio[data-ag-ev]');
+  if(!el || (e.pointerType === 'mouse' && e.button !== 0)) return;
+  cancelarToqueAg();
+  Object.assign(toqueAg, {el, x:e.clientX, y:e.clientY, disparou:false});
+  el.classList.add('segurando');
+  toqueAg.timer = setTimeout(() => {
+    toqueAg.disparou = true;
+    const [dia, chave] = el.dataset.agEv.split('|');
+    cancelarToqueAg();
+    const ev = (agEventos(AG.dados[dia.slice(0,7)])[dia] || []).find(x => x.chave === chave);
+    if(!ev) return;
+    if(navigator.vibrate) navigator.vibrate(15);
+    abrirForm({evento: ev.empresa});
+  }, 480);
+});
+$('#agCorpo').addEventListener('pointermove', e => {
+  if(toqueAg.el && Math.hypot(e.clientX - toqueAg.x, e.clientY - toqueAg.y) > 10) cancelarToqueAg();
+});
+['pointerup','pointercancel','pointerleave'].forEach(t => $('#agCorpo').addEventListener(t, cancelarToqueAg));
+$('#agCorpo').addEventListener('contextmenu', e => { if(e.target.closest('.alheio[data-ag-ev]')) e.preventDefault(); });
+$('#agCorpo').addEventListener('click', e => {
+  if(toqueAg.disparou){ toqueAg.disparou = false; e.preventDefault(); e.stopPropagation(); }
+}, true);
 $('#agCorpo').addEventListener('click', e => {
   if(e.target.closest('[data-ag-recarregar]')){ agCarregar(AG.visao === 'dia' ? AG.dia.slice(0,7) : AG.mes, true); return; }
   const ev = e.target.closest('[data-ag-ev]');
