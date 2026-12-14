@@ -2695,6 +2695,7 @@ $('#agAtualizar').addEventListener('click', () => agCarregar(AG.visao === 'dia' 
 const toqueAg = {timer:null, el:null, x:0, y:0, disparou:false};
 function cancelarToqueAg(){ clearTimeout(toqueAg.timer); if(toqueAg.el) toqueAg.el.classList.remove('segurando'); toqueAg.el = null; }
 $('#agCorpo').addEventListener('pointerdown', e => {
+  toqueAg.disparou = false;       // um toque novo nunca herda o "segurou" anterior (o soltar caiu na folha, não aqui)
   const el = e.target.closest('.alheio[data-ag-ev]');
   if(!el || (e.pointerType === 'mouse' && e.button !== 0)) return;
   cancelarToqueAg();
