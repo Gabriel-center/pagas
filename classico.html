@@ -74,6 +74,10 @@ textarea.inp{height:auto;min-height:84px;padding:10px 12px;resize:vertical;line-
 .topo-marca span{color:var(--txt2);font-weight:500}
 .topo-user{display:flex;align-items:center;gap:2px;font-size:15px;min-width:0}
 #uNome{color:var(--txt2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Atalho para a versão nova (vidro), que é a página principal. */
+.btn-novo{flex-shrink:0;margin-left:8px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap;text-decoration:none;color:var(--lar2);border:1px solid color-mix(in srgb,var(--lar) 55%,transparent);background:color-mix(in srgb,var(--lar) 12%,transparent)}
+.btn-novo:active{filter:brightness(1.2)}
+.login-novo{display:block;width:max-content;margin:0 auto 16px}
 .faixa-demo{background:var(--sup);border-bottom:1px solid var(--linha);font-size:13px;color:var(--txt2)}
 .faixa-demo-in{max-width:640px;margin:0 auto;padding:6px 8px 6px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .faixa-demo .btn-texto{font-size:13px;color:var(--lar2)}
@@ -367,6 +371,8 @@ button.mes-cab{width:100%;text-align:left;cursor:pointer;padding:12px 2px;margin
       <span class="marca-sub">Registro de pagas</span>
     </div>
 
+    <a class="btn-novo login-novo" data-versao-nova href="./">Usar a versão nova</a>
+
     <div id="demoLogin" class="aviso-demo hidden">
       <span><b>Modo demonstração.</b> Nenhum servidor configurado: os dados ficam só neste navegador.</span>
       <span>Para testar, entre com <b>Demo</b> e senha <b>1234</b>. Para ver a Agenda de administrador, entre com <b>Gestor</b> e senha <b>1234</b>. Um ID de outro usuário para usar como referência: <b>RT-4F7K2P</b>.</span>
@@ -417,6 +423,7 @@ button.mes-cab{width:100%;text-align:left;cursor:pointer;padding:12px 2px;margin
       <div class="topo-marca">Rental Tech <span>Pagas</span></div>
       <div class="topo-user">
         <span id="uNome"></span>
+        <a class="btn-novo" data-versao-nova href="./">Versão nova</a>
         <button type="button" id="btnSair" class="btn-texto">Sair</button>
       </div>
     </div>
@@ -1251,6 +1258,10 @@ $('#formCriar').addEventListener('submit', async e => {
 $$('#abasAuth button').forEach(b => b.addEventListener('click', () => trocarAbaAuth(b.dataset.aba)));
 $('#btnSimular200').addEventListener('click', () => { registroLiberado = true; mostrarLogin(); trocarAbaAuth('criar'); });
 $('#btnSair').addEventListener('click', sair);
+document.querySelectorAll('[data-versao-nova]').forEach(a => {
+  const q = location.search.slice(1).split('&').filter(x => x && !/^classic(=|$)/.test(x)).join('&');
+  a.href = location.pathname.replace(/[^\/]*$/, '') + (q ? '?' + q : '') + location.hash;
+});
 $('#btnResetDemo').addEventListener('click', async () => {
   const ok = await confirmar({titulo:'Apagar dados de teste?', texto:'Todas as contas e pagas criadas no modo demonstração voltam ao estado inicial.', acao:'Apagar'});
   if(!ok) return;
