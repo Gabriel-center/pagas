@@ -12,6 +12,7 @@
 (function(){
   try{ if(/[?&]classic(=|&|$)/.test(location.search)){ var d = location.pathname; if(!/\/$|\.html?$/.test(d)) d += '/'; location.replace(d.replace(/[^\/]*$/, '') + 'classico.html' + location.search + location.hash); return; } }catch(e){}
   try{ if(/[?&]vidro(=|&|$)/.test(location.search)) history.replaceState(null, '', location.pathname + location.search.replace(/([?&])vidro(=[^&]*)?(&|$)/, function(m,p,v,f){return f ? p : ''}).replace(/^&/, '?') + location.hash); }catch(e){}
+  document.documentElement.classList.add('valores-ocultos');   // como app de banco: valores começam escondidos
   try{ if(CSS.supports('animation-timing-function', 'linear(0, 1)')) document.documentElement.classList.add('mola-ok'); }catch(e){}
 })();
 </script>
@@ -274,7 +275,26 @@ textarea.inp{height:auto;min-height:88px;padding:12px 14px;resize:vertical;line-
   background:radial-gradient(120% 140% at 100% 0%,rgba(247,137,58,.34),transparent 55%),radial-gradient(90% 120% at 0% 100%,rgba(70,130,240,.22),transparent 60%),var(--card);
   box-shadow:inset 1.5px 1.5px 1px -1px var(--lg-rim),inset -1.5px -1.5px 1px -1px var(--lg-rim-2),inset 0 0 0 .5px var(--glass-edge),0 18px 40px -22px rgba(247,137,58,.55)}
 .resumo-rot{font-size:13px;font-weight:600;color:var(--ink-2);text-transform:uppercase;letter-spacing:.05em}
-.resumo-total{font:700 44px/1.05 var(--fonte-t);letter-spacing:-.035em;font-variant-numeric:tabular-nums;margin:2px 0 6px}
+.resumo-total{font:700 44px/1.05 var(--fonte-t);letter-spacing:-.035em;font-variant-numeric:tabular-nums;min-width:0}
+.resumo-linha{display:flex;align-items:center;gap:14px;margin:2px 0 6px}
+
+/* Valores em dinheiro: o olho do destaque mostra ou esconde (começa escondido). Os dois textos ficam na mesma célula,
+   então nada pula de lugar ao trocar. */
+.din{display:inline-grid;justify-items:start;vertical-align:baseline}
+.din>span{grid-area:1/1;transition:opacity .22s ease,filter .22s ease,visibility .22s}
+.din-o{opacity:0;filter:blur(6px);visibility:hidden;letter-spacing:.04em}
+html.valores-ocultos .din-v{opacity:0;filter:blur(8px);visibility:hidden}
+html.valores-ocultos .din-o{opacity:1;filter:none;visibility:visible}
+.mes-soma .din,.paga-total .din{justify-items:end}
+.olho{flex-shrink:0;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:var(--ink);
+  background:rgba(255,255,255,.1);box-shadow:inset 1.5px 1.5px 1px -1px var(--lg-rim),inset -1.5px -1.5px 1px -1px var(--lg-rim-2),inset 0 0 0 .5px var(--glass-edge);
+  -webkit-tap-highlight-color:transparent;transition:scale .38s var(--mola-viva),background-color .2s}
+.olho:active{scale:1.12;transition-duration:.16s}
+.olho svg{width:28px;height:28px;overflow:visible}
+.olho .olho-risco{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .28s cubic-bezier(.32,.72,0,1)}
+html.valores-ocultos .olho .olho-risco{stroke-dashoffset:0}
+@media (prefers-color-scheme: light){.olho{background:rgba(255,255,255,.55)}}
+@media (prefers-reduced-motion: reduce){.din>span,.olho .olho-risco{transition:none;filter:none!important}}
 .resumo-sub{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:14px;color:var(--ink-2)}
 .resumo-pilula{padding:3px 10px;border-radius:999px;background:var(--accent-tint);color:var(--accent-text);font-weight:600;font-size:13px}
 .giro.mini{display:inline-block;width:11px;height:11px;border-width:1.6px;margin-left:8px;vertical-align:-1px}
@@ -1146,6 +1166,15 @@ const store = {
    ========================================================================== */
 const p2 = n => String(n).padStart(2,'0');
 const brl = v => (Number(v)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+// Valor que o olho esconde: o real e a máscara, lado a lado na mesma célula.
+const din = v => `<span class="din"><span class="din-v">${brl(v)}</span><span class="din-o" aria-hidden="true">R$ ••••</span></span>`;
+const ICONE_OLHO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="olho-risco" d="M3.5 3.5l17 17" pathLength="1"/></svg>';
+const valoresOcultos = () => document.documentElement.classList.contains('valores-ocultos');
+function alternarValores(){
+  const ocultar = !valoresOcultos();
+  document.documentElement.classList.toggle('valores-ocultos', ocultar);
+  $$('[data-olho]').forEach(b => { b.setAttribute('aria-pressed', String(!ocultar)); b.setAttribute('aria-label', ocultar ? 'Mostrar valores' : 'Ocultar valores'); });
+}
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm = s => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const fmtData = d => `${p2(d.getDate())}/${p2(d.getMonth()+1)}/${d.getFullYear()}`;
@@ -1679,8 +1708,11 @@ function htmlDestaque(m){
   const atual = m.mes === mesDeData(new Date());
   return `<div class="resumo">
     <span class="resumo-rot">${atual ? 'Este mês' : 'Último mês'} · ${MESES[mm-1]}${y !== new Date().getFullYear() ? ' ' + y : ''}</span>
-    <strong class="resumo-total">${brl(m.total)}</strong>
-    <span class="resumo-sub"><span class="resumo-pilula">${m.qtd} ${m.qtd === 1 ? 'paga' : 'pagas'}</span>${m.qtd > 1 ? `<span>média de ${brl(media)}</span>` : ''}</span>
+    <div class="resumo-linha">
+      <strong class="resumo-total">${din(m.total)}</strong>
+      <button type="button" class="olho" data-olho aria-pressed="${!valoresOcultos()}" aria-label="${valoresOcultos() ? 'Mostrar valores' : 'Ocultar valores'}">${ICONE_OLHO}</button>
+    </div>
+    <span class="resumo-sub"><span class="resumo-pilula">${m.qtd} ${m.qtd === 1 ? 'paga' : 'pagas'}</span>${m.qtd > 1 ? `<span>média de ${din(media)}</span>` : ''}</span>
   </div>`;
 }
 function htmlMes(m){
@@ -1696,7 +1728,7 @@ function htmlMes(m){
   return `<section class="mes${aberto ? ' aberto' : ''}" data-m="${m.mes}">
     <button type="button" class="mes-cab" data-mes="${m.mes}" aria-expanded="${aberto}">
       <span class="mes-nome"><h2>${MESES[mm-1]} ${y}</h2><span>${m.qtd} ${m.qtd === 1 ? 'paga' : 'pagas'}${aberto && CARREGANDO.has(m.mes) && PAGAS_MES[m.mes] ? '<span class="giro mini" aria-label="Atualizando"></span>' : ''}</span></span>
-      <span class="mes-soma">${brl(m.total)}</span>${ICONE_CHEV}
+      <span class="mes-soma">${din(m.total)}</span>${ICONE_CHEV}
     </button>
     ${aberto ? `<div class="mes-corpo">${corpo}</div>` : ''}
   </section>`;
@@ -1726,7 +1758,7 @@ function htmlDetalhes(p, c){
 function cardPaga(p){
   const c = p.calculo || calcularDePaga(p);
   return `<button type="button" class="paga${c.dia !== 'útil' ? ' paga-destaque' : ''}${p.retroativa && p.retroativa.sim ? ' paga-retro' : ''}" data-id="${esc(p.id)}" aria-haspopup="dialog">
-    <span class="paga-topo"><span class="paga-evento"><span class="ponto" aria-hidden="true"></span><span class="t">${esc(p.evento)}</span></span><span class="paga-total">${brl(c.total)}</span></span>
+    <span class="paga-topo"><span class="paga-evento"><span class="ponto" aria-hidden="true"></span><span class="t">${esc(p.evento)}</span></span><span class="paga-total">${din(c.total)}</span></span>
     <span class="paga-quando">${textoQuando(p)} · <span class="paga-horas">${fmtHoras(c.horas)}</span></span>
     <span class="chips">${chipsPaga(p, c)}</span>
   </button>`;
@@ -1784,6 +1816,7 @@ function cancelarToqueCartao(){
 
   lista.addEventListener('click', e => {
     const t = e.target;
+    if(t.closest('[data-olho]')){ alternarValores(); return; }
     const mes = t.closest('[data-mes]'); if(mes){ alternarMes(mes.dataset.mes); return; }
     const tentar = t.closest('[data-tentar]'); if(tentar){ buscarMes(tentar.dataset.tentar); return; }
     if(t.closest('[data-sincronizar]')){ sincronizar(); return; }
